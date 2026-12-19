@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-VuMdBBmQRN8XcLx/w/3gt/7xVZvW+9WOCw3BxvGA3So='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-s07pBlczVTCWKcgKSwbtCb7wDiGPs+J4sZK2p0OkO0k='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -39,6 +39,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 #pinned b{color:#006459;font-size:15px}#list label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:9px 0}
 #list span{min-width:0;font-weight:600}#list small{display:block;font-weight:400;margin-top:2px;font-size:12px}
 #clearChosen{font-size:13px;padding:6px 9px;margin-top:8px}#rememberStatus{display:block;margin-top:6px}
+#pinned #summary{display:block;font-size:14px}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.choices button#clearChosen,.choices button#toggle{margin:0;padding:7px 10px;font-size:14px}#list{max-height:min(38vh,380px);overflow:auto}#list label:has(:checked){color:#006459}#list label+label{border-top:1px solid #dbeae8}
 </style>
 <header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
 <h1>Поиск по документам</h1>
@@ -53,7 +54,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <button id=connect>Подключить аккаунт</button>
 </form>
 <small id=saveResult role=status></small><div id=picker hidden>
-<small id=account style="overflow-wrap:anywhere"></small><div id=pinned hidden><b id=chosen>Выбранные индексы</b><div id=list></div><small id=rememberStatus role=status></small><button id=clearChosen>Снять все отметки</button></div><div id=explorer hidden>
+<small id=account style="overflow-wrap:anywhere"></small><div id=pinned hidden><b id=chosen>Все индексы MEGA</b><small id=summary></small><div class=choices><button id=toggle>Выбрать все</button><button id=clearChosen>Снять все</button></div><div id=list></div><small id=rememberStatus role=status></small></div><div id=explorer hidden>
 <nav id=crumbs aria-label="Путь MEGA"></nav>
 <div id=entries></div><button id=nextFiles hidden>Ещё 100</button>
 <div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
@@ -65,9 +66,9 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <button id=pauseOnline hidden>Пауза</button></section>
 <div id=fastLog role=status style="font-size:14px;overflow-wrap:anywhere"></div>
 
-<div id=catalog hidden><p><b id=summary></b></p>
+<div id=catalog hidden>
 
-<button id=toggle>Выбрать все / снять выбор</button><p><small id=health></small></p></div></div>
+<p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
 </aside>
 <form id=search><input type=search id=q required placeholder="Слово или номер" aria-label="Запрос"><button id=go>Найти</button></form>
@@ -860,17 +861,20 @@ function selection(change=true){
   }catch{saveFailed=true}
  }
  const missing=remembered.size-chosen.size
- $('pinned').hidden=!remembered.size&&!saveFailed
+ $('pinned').hidden=false
  $('clearChosen').hidden=!remembered.size
- $('rememberStatus').textContent=(saveFailed?'Браузер не сохранил выбор.': 'Выбор сохранён в этом браузере.')+(missing?' Недоступно: '+missing+'. В поиск не включены.':'')
+ $('rememberStatus').textContent=(saveFailed?'Браузер не сохранил выбор.': 'Браузер запоминает выбор.')+(missing?' Недоступно: '+missing+'. В поиск не включены.':'')
 
  $('buildOnline').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
- $('chosen').textContent='Выбранные индексы ('+chosen.size+')'
- $('toggle').textContent=chosen.size===sources.length?'Снять все':'Выбрать все индексы'
- $('list').replaceChildren()
- for(const f of sources)if(f.on)$('list').append(checkRow(f.node,f.name,true))
+ $('chosen').textContent='Все индексы MEGA ('+sources.length+')'
+ $('toggle').disabled=chosen.size===sources.length
+ if(!change){
+  $('list').replaceChildren()
+  for(const f of sources)$('list').append(checkRow(f.node,f.name,true))
+  if(!sources.length)$('list').textContent='В доступных папках нет .midx'
+ }else for(const c of $('list').querySelectorAll('input'))c.checked=chosen.has(c.value)
  for(const c of $('entries').querySelectorAll('input'))c.checked=chosen.has(c.value)
  reset()
 }
@@ -933,9 +937,10 @@ function renderScan(){
   const f=remote(n,path+' / '+n.name,token)
   f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.onlineFiles=sidecars;n.onlineReady=sidecars.has(onlinePrefix(f)+'.meta');f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
  }}
+ sources.sort((a,b)=>a.name.localeCompare(b.name,"ru",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.2 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.3 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
@@ -992,7 +997,7 @@ $('refresh').onclick=rescan
 $('clearChosen').onclick=()=>{touch();if(!session)return;chosen.clear();remembered.clear();selection()}
 $('toggle').onclick=()=>{
  touch();if(!session)return
- if(chosen.size===sources.length)chosen.clear();else for(const f of sources)chosen.add(f.uid)
+ for(const f of sources)chosen.add(f.uid)
  selection()
 }
 $('off').onclick=forget
