@@ -1,0 +1,451 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-FnnCuGJaX8OOgL5Bb6zdVvXXE0dZLicxch+RMyKUdl8='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
+#cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
+body{max-width:1380px;padding:28px 4vw;display:grid;grid-template-columns:minmax(330px,32%) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;gap:12px 30px;align-items:start}
+header{grid-column:1/-1;border-bottom:1px solid #d8e1ea;padding-bottom:20px;margin-bottom:10px}
+aside{grid-column:1;grid-row:2/7;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+section{margin:0 0 16px}h1,#search,#out,#info,#more{grid-column:2;margin:0}h1{font-size:32px}
+#info{margin-top:6px}#out article{padding:20px 23px;margin:0 0 14px}#out article p{font-size:17px;line-height:1.65}
+#search button{padding:14px 36px}#search input{padding:14px 18px}
+}
+[hidden]{display:none!important}
+#bar{grid-column:2;position:sticky;top:4px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:white;padding:12px;border:1px solid #dfe6ee;border-radius:14px;box-shadow:0 4px 12px #19354b0b}
+#bar button{font-size:14px;padding:10px}#bar #pdf,#bar #word{background:#006d64;color:white}#bar #num{font-weight:650;margin-right:auto;font-size:15px}
+article label{padding:0;border:0;cursor:pointer}article:has(input:checked){background:#f2fffa;border-color:#00796e}article p{white-space:pre-wrap}article small{display:block;margin:4px 0 0 32px}
+@media(min-width:960px){body{grid-template-rows:auto auto auto auto auto auto 1fr}aside{grid-row:2/8}}
+#scope,#doclist,#list{font-size:14px}summary{cursor:pointer;padding:12px 0;font-weight:600}#refresh{width:100%;margin-top:10px}#doclist,#list{max-height:300px;overflow:auto}#summary{font-size:15px}#toggle{font-size:14px;padding:8px}
+</style>
+<header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
+<h1>Поиск по документам</h1>
+<form id=search><input type=search id=q required placeholder="Слово или номер" aria-label="Запрос"><button id=go>Найти</button></form>
+<aside><section><nav><b>Рабочий аккаунт MEGA</b><button id=off hidden>Выйти</button></nav>
+<form id=cloud method=post autocomplete=on>
+<small>Приложение использует неофициальную библиотеку MEGAJS в браузере. Сеанс даёт доступ ко всему аккаунту. Используйте отдельный аккаунт для поиска.</small>
+<input type=email id=email aria-label="Почта MEGA" placeholder="Почта MEGA" required autocapitalize=none name=username autocomplete=username>
+<input type=password id=secret placeholder="Пароль рабочего аккаунта" aria-label="Пароль MEGA" required name=password autocomplete=current-password>
+<input id=code inputmode=numeric pattern="[0-9]{6}" maxlength=6 placeholder="Код 2FA, если включён" aria-label="Код 2FA" autocomplete=one-time-code>
+<label><input type=checkbox id=remember> Сохранить логин и пароль в браузере</label>
+<small id=saveHint>Только на личном устройстве. Код 2FA не сохраняется.</small>
+<button id=connect>Подключить аккаунт</button>
+</form>
+<small id=saveResult role=status></small><div id=picker hidden>
+<small id=account style="overflow-wrap:anywhere"></small><select id=folder aria-label="Папка MEGA"></select>
+<label><input id=addfolder type=checkbox disabled>Добавить следующую папку к выбранным</label>
+<button id=everywhere hidden style="background:#00796e;color:white;width:100%">Показать все индексы MEGA</button>
+<button id=refresh>Сканировать заново</button>
+<div id=catalog hidden><p id=scope></p><b id=summary></b><p><small id=health></small></p>
+<details id=docs><summary id=docsum></summary><div id=doclist></div><button id=nextdocs>Ещё документы</button></details>
+<details open><summary>Индексы MEGA</summary><button id=toggle>Выбрать все / снять выбор</button><div id=list></div></details></div></div>
+<small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
+</aside><div id=info role=status>Все слова запроса должны быть в одной строке.</div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
+<script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder()
+const words=s=>s.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[]
+function hash(s){let n=2166136261;for(let b of enc.encode(s))n=Math.imul(n^b,16777619);return n&65535}
+function decodeIndexBlock(bytes){
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+ catch{return new TextDecoder('windows-1251').decode(bytes)}
+}
+async function* find(f,keys){
+async function read(a,n){if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Неверные границы индекса')
+let b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!==n)throw Error('Ошибка чтения');return new DataView(b)}
+const u=(b,i=0)=>Number(b.getBigUint64(i,true)),h=await read(0,16)
+if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс MiniIndex')
+let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
+for(let base of m.Segments){
+let n=(await read(base,4)).getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
+let dir=base+4+n*8,ids
+for(let k of keys){
+let d=await read(dir+hash(k)*4,8),a=d.getUint32(0,true),b=d.getUint32(4,true)
+if(a===b){ids=[];break}
+if(b-a>1024)throw Error('Ошибка списка')
+let t=await read(dir+65537*4+a*2,(b-a)*2),set=new Set()
+for(let j=0;j<t.byteLength;j+=2)set.add(t.getUint16(j,true))
+ids=ids?ids.filter(i=>set.has(i)):[...set];if(!ids.length)break
+}
+for(let id of ids){
+let off=await read(base+4+8*id,16),chunk=await read(u(off),u(off,8)-u(off))
+let stream=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),parts=[],size=0
+while(true){let {done,value}=await stream.read();if(done)break;if((size+=value.length)>16*1024*1024){await stream.cancel();throw Error('Слишком большой блок')}parts.push(value)}
+for(let line of decodeIndexBlock(await new Blob(parts).arrayBuffer()).split('\n')){
+let i=line.indexOf('\t');if(i<0)continue
+let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k)))yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid]
+}
+}
+}}
+let uid=0,sources=[],iter,seq=0,count,errors
+function legacyDoc(text){
+ const str=text.replace(/\r?\n/g,'\r')+'\r',start=2048,end=start+str.length*2,page=Math.ceil(end/512)
+ let w=new Uint8Array((page+2)*512),t=new Uint8Array(4096)
+ function put(buf,off,n,len=4){for(let i=0;i<len;i++)buf[off+i]=(n>>>(8*i))&255}
+ function fib(i,off,len){put(w,154+i*8,off);put(w,158+i*8,len)}
+ for(let [a,n] of [[0,0xa5ec],[2,0xc1],[6,0x419],[10,0x1004],[12,0xbf],[32,14],[60,0x419],[62,22],[152,93]])put(w,a,n,2)
+ put(w,24,start);put(w,28,end);put(w,64,w.length);put(w,76,str.length)
+ for(let i=0;i<str.length;i++)put(w,start+2*i,str.charCodeAt(i),2)
+ fib(33,0,21);t[0]=2;put(t,1,16);put(t,9,str.length);put(t,15,start)
+ fib(6,24,20);put(t,28,str.length);put(t,34,0xffffffff);put(t,40,0xffffffff)
+ for(let i=0;i<2;i++){let o=48+12*i,k=(page+i)*512;fib(12+i,o,12);put(t,o,start);put(t,o+4,end);put(t,o+8,page+i);put(w,k,start);put(w,k+4,end);w[k+511]=1;if(i){w[k+8]=250;w[k+501]=1}}
+ fib(31,80,500);put(t,80,0x22,2);put(t,90,720,2)
+ fib(1,600,82);put(t,600,18,2);put(t,602,15,2);put(t,604,10,2);put(t,608,1,2)
+ put(t,620,32,2);put(t,624,0xfff1,2);put(t,626,2,2);put(t,632,6,2);for(let j=0;j<6;j++)put(t,634+2*j,"Normal".charCodeAt(j),2);put(t,648,2,2)
+ let file=CFB.utils.cfb_new();CFB.utils.cfb_add(file,'WordDocument',w);CFB.utils.cfb_add(file,'0Table',t)
+ return new Blob([CFB.write(file,{type:'array'})],{type:'application/msword'})
+}
+
+$('doc').onclick=()=>report('doc')
+const picked=new Map()
+function sync(){
+ const n=picked.size,boxes=[...$('out').querySelectorAll('input')]
+ $('bar').hidden=!boxes.length&&!n
+ $('num').textContent='Выбрано: '+n
+ $('doc').disabled=$('pdf').disabled=$('word').disabled=$('empty').disabled=!n
+ $('all').disabled=!boxes.length
+ $('all').textContent=boxes.length&&boxes.every(c=>c.checked)?'Снять видимые':'Выбрать показанные'
+}
+$('all').onclick=()=>{let boxes=[...$('out').querySelectorAll('input')],v=!boxes.every(c=>c.checked);for(let c of boxes){c.checked=v;c.onchange(false)}sync()}
+$('empty').onclick=()=>{picked.clear();for(let c of $('out').querySelectorAll('input'))c.checked=false;sync()}
+function save(blob,ext){
+ let url=URL.createObjectURL(blob),a=document.createElement('a')
+ a.href=url;a.download='Glaz-Boga-'+new Date().toISOString().slice(0,10)+'.'+ext
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),90000)
+}
+async function report(type){
+ touch()
+ let data=[...picked.values()]
+ if(!data.length)return
+ let title='Результаты поиска',meta=new Date().toLocaleDateString('ru-RU')+'     •     Выбрано строк: '+data.length
+ let lines=data.map(({name,where,row},i)=>[(i+1)+'. '+name+'    ·    '+where,row])
+ let button=$(type),caption=button.textContent
+ button.disabled=true;button.textContent='Создаю…'
+ try{
+ if(type==='doc'){save(legacyDoc([title,meta,'',...lines.flatMap(x=>[...x,''])].join('\n')),'doc')}else if(type==='pdf'){
+ let content=[{text:title,fontSize:20,bold:true},{text:meta,color:'#436478',margin:[0,5,0,18]}]
+ for(let [label,row] of lines)content.push({text:label,bold:true,fontSize:10,color:'#00665f',margin:[0,10,0,4]},{text:row,fontSize:12,lineHeight:1.3,margin:[0,0,0,9]})
+ await new Promise((resolve,reject)=>{pdfMake.createPdf({pageSize:'A4',pageMargins:[42,45,42,48],content,footer:(n,total)=>({text:n+' / '+total,alignment:'right',margin:[0,12,42,0],fontSize:9})}).getBlob(blob=>{save(blob,'pdf');resolve()})})
+ }else{
+ const {Document,Paragraph,TextRun,Packer}=docx
+ function para(text,size,bold,color,after){return new Paragraph({keepNext:bold,spacing:{after},children:[new TextRun({text,font:'Arial',size,bold,color})]})}
+ let children=[para(title,38,true,'17354A',100),para(meta,21,false,'436478',330)]
+ for(let [label,row] of lines)children.push(para(label,20,true,'00665F',90),para(row,24,false,'172D44',320))
+ save(await Packer.toBlob(new Document({sections:[{children}]})),'docx')
+ }
+ }catch{$('info').textContent='Не удалось создать файл. Попробуйте выбрать меньше строк.'}
+ finally{button.textContent=caption;sync()}
+}
+$('pdf').onclick=()=>report('pdf')
+$('word').onclick=()=>report('word')
+
+function reset(){seq++;$('out').replaceChildren();sync();$('more').hidden=true;$('go').disabled=false;$('info').textContent='Индексов для поиска: '+sources.filter(x=>x.on).length}
+function excel(row,f){
+ if(!f.dates)return row
+ return row.replace(/^(\d{5}(?:\.\d+)?)(?= \||$)/,raw=>{
+ let n=Number(raw);if(n<20000||n>73050)return raw;let d=new Date(Date.UTC(1899,11,30)+Math.round(n*86400)*1000)
+ let iso=d.toISOString()
+ return iso.slice(0,10).split('-').reverse().join('.')+(n%1?' '+iso.slice(11,19):'')
+ })
+}
+async function* all(keys,selected,errs){for(let f of selected)try{yield* find(f,keys)}catch(e){errs.push(f.name+' — '+e.message)}}
+async function page(){let s=seq;$('go').disabled=true;$('more').hidden=true;$('info').textContent='Идёт поиск…'
+for(let i=0;i<25;i++){let {value,done}=await iter.next();if(s!==seq)return;if(done)break
+let [name,loc,raw,source]=value,row=raw.replace(/[ \t]*\|[ \t]*/g,'   ').replace(/\t/g,'   '),a=document.createElement('article'),b=document.createElement('b'),t=document.createElement('small'),p=document.createElement('p'),c=document.createElement('button')
+loc=String(loc).replace(/^sheet(\d+)\.xml \/ (\d+)$/i,'$2, лист $1')
+b.textContent=name;t.textContent=(/\.docx$/i.test(name)?'Абзац ':'Строка ')+loc;p.textContent=row;c.textContent='Копировать';c.onclick=async()=>{try{await navigator.clipboard.writeText(row);c.textContent='Скопировано'}catch{c.textContent='Выделите текст вручную'}}
+let checkbox=document.createElement('input'),label=document.createElement('label'),key=source+':'+loc+':'+raw
+checkbox.type='checkbox';checkbox.checked=picked.has(key)
+checkbox.onchange=(refresh=true)=>{if(checkbox.checked)picked.set(key,{name,where:t.textContent,row});else picked.delete(key);if(refresh)sync()}
+label.append(checkbox,b);a.append(label,t,p,c);
+if(/�|[а-яіїєґ]\?+[а-яіїєґ]/iu.test(row)){
+ const warn=document.createElement('small')
+ warn.textContent='Возможно, буквы потеряны в индексе. Проверьте исходный файл и пересоздайте индекс из UTF-8.'
+ a.append(warn)
+}
+$('out').append(a);sync();count++;if(i===24)$('more').hidden=false}
+$('go').disabled=false;$('info').textContent='Найдено строк: '+count+($('more').hidden?'':' • показана часть')+' '+errors.join(' / ')}
+$('more').onclick=page
+$('search').onsubmit=async e=>{e.preventDefault();touch()
+ if(scanning){$('info').textContent='Дождитесь обновления списка MEGA.';return}
+ if(session&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
+ reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}count=0;errors=[];iter=all(keys,selected,errors);page()}
+$('q').oninput=reset
+const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
+let token=0,expiry,cache=[]
+function timed(p){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),45000))]).finally(()=>clearTimeout(timer))}
+function remote(node,name,id){
+ return {name,size:node.size,remote:true,slice:(a,b)=>({arrayBuffer:async()=>{
+ if(deadline&&Date.now()>=deadline)forget();if(id!==token)throw Error('Папка отключена')
+ touch()
+ let hit=cache.find(c=>c.node===node&&a>=c.start&&b<=c.end)
+ if(hit)return hit.bytes.slice(a-hit.start,b-hit.start)
+ const start=Math.floor(a/16)*16,end=Math.min(node.size,Math.max(b,start+32768))
+ try{
+ const data=await timed(node.downloadBuffer({start,end:end-1,maxConnections:1,forceHttps:true}))
+ if(id!==token||data.length!==end-start)throw Error()
+ const bytes=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)
+ if(data.length<=262144){cache.unshift({node,start,end,bytes});cache.length=Math.min(16,cache.length)}
+ return bytes.slice(a-start,b-start)
+ }catch{throw Error('MEGA не отдала фрагмент. Проверьте сеть, лимит передачи и доступ к папке.')}
+ }})}
+}
+let session=null,folders=[],deadline=0
+function clearCloud(){lastScan=0;
+ token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;scope.clear();muted.clear();picked.clear()
+ $('addfolder').checked=false;$('addfolder').disabled=true;$('catalog').hidden=true;$('refresh').disabled=false
+ for(let id of ['account','scope','summary','health','docsum','doclist','list'])$(id).replaceChildren()
+ $('nextdocs').onclick=null;reset()
+}
+function forget(){ $('q').value='';
+ clearCloud();clearTimeout(expiry);deadline=0
+ let old=session;session=null;folders=[];$('folder').replaceChildren()
+ cloud.reset();cloud.hidden=false;$('picker').hidden=true;$('off').hidden=true
+ $('mode').textContent='На устройстве';connect.disabled=false;notice.textContent='Сеанс на устройстве завершён.'
+ if(old?.sid){let generation=token;Promise.resolve().then(()=>old.close()).catch(()=>{if(token===generation)notice.textContent='Локальный выход выполнен. Проверьте активные сеансы в MEGA.'})}
+}
+function touch(){if(!session)return;if(deadline&&Date.now()>=deadline){forget();return}deadline=Date.now()+1800000;clearTimeout(expiry);expiry=setTimeout(forget,1800000)}
+let lastScan=0,catalogue=null,scope=new Set(),muted=new Set(),scanning=false
+// Read-only interoperability with the MEGA account's authenticated key repository.
+// Only the current user's incoming shares participate. No keys are persisted.
+async function incomingNames(client,tree,raw,incoming){
+ const stats={opened:0,missing:0,status:'',count:incoming.size}
+ if(!incoming.size)return stats
+ const targets=new Map()
+ for(const [id,item] of raw){
+  if(tree.files[id]?.name||!item.k||!item.a)continue
+  for(const part of item.k.split('/')){
+   const [share,wrapped]=part.split(':')
+   if(!incoming.has(share)||!wrapped)continue
+   if(!targets.has(share))targets.set(share,[])
+   targets.get(share).push([id,item,part]);break
+  }
+ }
+ if(!targets.size)return stats
+ const B=client.key.constructor
+ const decode=s=>B.from(s.replace(/-/g,'+').replace(/_/g,'/'),'base64')
+ const encode=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ const use=(id,key)=>{
+  if(!targets.has(id)||key.length!==16)return
+  const aes=new client.aes.constructor(key)
+  for(const [handle,item,part] of targets.get(id)){
+   let node=tree.files[handle]
+   if(!node||node.name)continue
+   try{
+    node.loadMetadata(aes,{...item,k:part})
+    if(node.name)stats.opened++
+   }catch{}
+  }
+ }
+ let plain
+ try{
+  const attr=await timed(client.api.request({a:'uga',u:client.user,ua:'^!keys',v:1}))
+  const data=decode(typeof attr==='string'?attr:attr.av)
+  if(data.length<30||data[0]!==20||data[1]!==0)throw Error('version')
+  const base=await crypto.subtle.importKey('raw',client.key,'HKDF',false,['deriveKey'])
+  const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(),info:Uint8Array.of(1)},base,{name:'AES-GCM',length:128},false,['decrypt'])
+  plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(2,14)},key,data.subarray(14)))
+  const fields=new Map()
+  for(let p=0;p<plain.length;){
+   if(p+4>plain.length)throw Error('format')
+   const tag=plain[p],len=plain[p+1]*65536+plain[p+2]*256+plain[p+3];p+=4
+   if(p+len>plain.length)throw Error('format')
+   fields.set(tag,plain.subarray(p,p+len));p+=len
+  }
+  if(!fields.get(1)?.[0]||fields.get(3)?.length!==8||encode(fields.get(3))!==client.user)throw Error('identity')
+  const entries=fields.get(48)
+  if(!entries||entries.length%23)throw Error('records')
+  for(let i=0;i<entries.length;i+=23){
+   const id=encode(entries.subarray(i,i+6))
+   if(targets.has(id))use(id,B.from(entries.subarray(i+6,i+22)))
+  }
+  stats.status='Проверены входящие папки.'
+ }catch(err){stats.status='MEGA не подтвердила доступ к сохранённым ключам общих папок.'}
+ finally{plain?.fill(0)}
+ for(const [id,items] of targets){
+  if(items.some(([handle])=>!tree.files[handle]?.name))stats.missing++
+ }
+ return stats
+}
+
+async function snapshot(client){
+ // Import each response into a new tree. Preserve the active tree on failure.
+ const tree=Object.create(client)
+ tree.files=Object.create(null);tree.root=tree.trash=tree.inbox=null
+ tree.api=Object.create(client.api)
+ // Share the live session's request counter across scans and range downloads.
+ tree.api.request=(req,...args)=>client.api.request(req.a==='f'?{...req,c:1,r:1}:req,...args)
+ // Keepalive is disabled. Do not attach another change listener on each scan.
+ tree.api.on=()=>tree.api
+ const parents=new Map(),incoming=new Set(),raw=new Map()
+ tree._importFile=function(item){
+  parents.set(item.h,item.p);raw.set(item.h,{...item})
+  if(item.su)incoming.add(item.h)
+  return client._importFile.call(tree,item)
+ }
+ await timed(tree.reload(true))
+ if(!tree.root)throw Error('folder')
+ const shared=await incomingNames(client,tree,raw,incoming);raw.clear()
+ const all=Object.values(tree.files)
+ for(let n of all){if(n.directory)n.children=[];n.parent=null}
+ for(let n of all){
+  const parent=tree.files[parents.get(n.nodeId)]
+  if(parent?.directory&&parent!==n&&!incoming.has(n.nodeId)){parent.children.push(n);n.parent=parent}
+ }
+ let roots=[tree.root]
+ for(let n of all)if(n.directory&&n.type===1&&(!n.parent||incoming.has(n.nodeId))&&n!==tree.root)roots.push(n)
+ const result=[],seen=new Set(),stack=roots.map((node,i)=>({node,path:i?(incoming.has(node.nodeId)?'Общие / ':'Отдельные / ')+(node.name||'Имя недоступно'):'Мои файлы'})).reverse()
+ while(stack.length){
+  let cur=stack.pop()
+  if(seen.has(cur.node))continue
+  seen.add(cur.node);result.push(cur)
+  for(let n of cur.node.children)if(n.directory)stack.push({node:n,path:cur.path+' / '+(n.name||'Имя недоступно')})
+ }
+ const counts=new Map()
+ for(const {node} of [...result].reverse()){
+  let total=0
+  for(const file of node.children)total+=file.directory?(counts.get(file)||0):Number(/\.midx$/i.test((file.name||'').trim()))
+  counts.set(node,total)
+ }
+ return {counts,total:roots.reduce((sum,r)=>sum+counts.get(r),0),shared,folders:result,roots,paths:new Map(result.map(x=>[x.node,x.path])),incoming:incoming.size}
+}
+function renderScan(){
+ if(!catalogue||!session)return
+ let selected=scope.size?folders.filter(x=>scope.has(x.node.nodeId)).map(x=>x.node):catalogue.roots
+ let stack=selected.slice(),seen=new Set(),unknown=0,docs=[],idx=[],unpaired=0
+ while(stack.length){
+  const dir=stack.pop()
+  if(seen.has(dir))continue
+  seen.add(dir)
+  if(!dir.name&&dir!==session.root&&dir.type===1)unknown++
+  const path=catalogue.paths.get(dir)+' / '
+  const names=new Set(dir.children.filter(n=>!n.directory&&n.name).map(n=>n.name.toLowerCase().trim()))
+  for(let n of dir.children){
+   if(n.directory){stack.push(n);continue}
+   if(!n.name){unknown++;continue}
+   let key=n.name.trim().toLowerCase()
+   if(key.endsWith('.midx'))idx.push({n,path:path+n.name,paired:names.has(key.slice(0,-5))})
+   else{let paired=names.has(key+'.midx');if(!paired)unpaired++;docs.push({path:path+n.name,paired})}
+  }
+ }
+ token++;cache=[];iter=null;sources=[];$('list').replaceChildren()
+ for(let {n,path,paired} of idx){
+  let f=remote(n,path,token);f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(path.trim());f.on=!muted.has(n.nodeId)
+  let l=document.createElement('label'),c=document.createElement('input');f.box=c;c.type='checkbox';c.checked=f.on
+  c.onchange=()=>{f.on=c.checked;if(f.on)muted.delete(n.nodeId);else muted.add(n.nodeId);reset();touch()}
+  l.append(c,path+(paired?'':' (без оригинала)'));$('list').append(l);sources.push(f)
+ }
+ reset()
+ $('catalog').hidden=false;$('toggle').hidden=!idx.length
+ $('summary').textContent='Папок: '+seen.size+' • Индексов: '+idx.length+' • Файлов: '+docs.length
+ const outside=catalogue.total-idx.length
+ $('everywhere').hidden=!scope.size
+ $('everywhere').textContent='Показать все индексы MEGA ('+catalogue.total+'), включая общие папки'
+ const missing=scope.size-selected.length; $('scope').textContent=scope.size?folders.filter(x=>scope.has(x.node.nodeId)).map(x=>x.path).join(' + '):'Все доступные папки MEGA'
+ if(missing)$('scope').textContent+=' • Недоступно выбранных папок: '+missing
+ $('addfolder').disabled=!scope.size
+ $('docsum').textContent='Документы ('+docs.length+'), без индекса: '+unpaired
+ $('docs').hidden=!docs.length
+ $('doclist').replaceChildren()
+ let shown=0
+ function show(){
+
+  for(let end=Math.min(shown+100,docs.length);shown<end;shown++){
+   let d=docs[shown],p=document.createElement('p')
+   p.textContent=d.path+(d.paired?'':' — нет индекса');$('doclist').append(p)
+  }
+  $('nextdocs').hidden=shown>=docs.length;$('docs').append($('nextdocs'))
+ }
+ const moreDocs=$('nextdocs')
+ moreDocs.onclick=show
+ show()
+ let diag=catalogue.shared
+ $('health').textContent='Обновлено в '+new Date(lastScan).toLocaleTimeString('ru-RU')+' • Входящих папок: '+diag.count+' • Прочитано дополнительных имён: '+diag.opened+(unknown?' • '+diag.status:'')
+ if(outside>0){
+  const paths=folders.filter(x=>!seen.has(x.node)&&x.node.children.some(n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())))
+  notice.textContent='Вне выбранных папок найдено индексов: '+outside+'. '+paths.slice(0,3).map(x=>x.path).join(' • ')+'. Нажмите «Показать все индексы MEGA».'
+  return
+ }
+ if(!selected.length){notice.textContent='Выбранная папка удалена или доступ изменён. Выберите другую папку.';return}
+ notice.textContent=(unknown?'Не удалось прочитать имена: '+unknown+'. Откройте входящую папку в официальном приложении MEGA под рабочим аккаунтом и повторите сканирование. ':'')+(idx.length?'Индексы подключены. Поиск идёт по отмеченным файлам.':docs.length?'Документы найдены. Для поиска нужен готовый .midx в MEGA.':'Нет доступных файлов. Проверьте аккаунт и входящие папки в MEGA.') 
+}
+async function rescan(){
+ if(!session||scanning)return
+ touch();if(!session)return
+ const client=session
+ $('account').textContent='Аккаунт MEGA: '+client.email
+ scanning=true;$('refresh').disabled=true;notice.textContent='Получаю список папок и файлов MEGA…'
+ try{
+  const data=await snapshot(client)
+  if(client!==session)return
+  lastScan=Date.now();catalogue=data;folders=data.folders
+  let select=$('folder')
+  select.replaceChildren(new Option('Все доступные папки MEGA — индексов: '+data.total,''))
+  folders.forEach((f,i)=>select.add(new Option(f.path+' — индексов: '+data.counts.get(f.node),String(i))))
+  if(scope.size&&!folders.some(x=>scope.has(x.node.nodeId))){
+ let absent=new Option('Выбранная папка недоступна','absent');absent.disabled=true;select.add(absent);select.value='absent'
+ }
+  for(let [i,f] of folders.entries())if(scope.has(f.node.nodeId)){select.value=String(i);break}
+  renderScan()
+ }catch(e){if(client===session)notice.textContent='Не удалось обновить список MEGA. '+(catalogue?'Сохранён предыдущий список. ':'')+'Повторите сканирование или войдите заново.'}
+ finally{if(client===session){scanning=false;$('refresh').disabled=false}}
+}
+$('folder').onchange=()=>{
+ touch();if(!session)return
+ if(!$('addfolder').checked||!$('folder').value)scope.clear()
+ let target=folders[$('folder').value]
+ if(target)scope.add(target.node.nodeId)
+ $('addfolder').checked=false;renderScan()
+}
+$('everywhere').onclick=()=>{
+ touch();if(!session||!catalogue)return
+ scope.clear();$('folder').value='';$('addfolder').checked=false;renderScan()
+}
+$('refresh').onclick=rescan
+$('toggle').onclick=()=>{
+ let v=sources.some(f=>!f.on)
+ for(let f of sources){f.on=f.box.checked=v;if(v)muted.delete(f.uid);else muted.add(f.uid)}
+ reset();touch()
+}
+$('off').onclick=forget
+const canStore=window.PasswordCredential && navigator.credentials?.store
+if(!canStore){
+ $('remember').parentElement.hidden=true
+ $('saveHint').textContent='Для сохранения логина и пароля используйте менеджер паролей браузера.'
+}
+cloud.onsubmit=async e=>{
+ e.preventDefault()
+ if(connect.disabled||session)return
+ let id=++token,client
+ connect.disabled=true;notice.textContent='Подключение к MEGA…'
+ try{
+ const remember=canStore && $('remember').checked
+ $('saveResult').textContent=''
+ let options={email:$('email').value.trim(),password:$('secret').value,autoload:false,keepalive:false,forceHttps:true}
+ if($('code').value)options.secondFactorCode=$('code').value.trim()
+ $('secret').value='';$('code').value=''
+ const loginId=options.email, loginPassword=options.password
+ client=new mega.Storage(options)
+ client.on('error',()=>{})
+ await timed(client.ready)
+ if(id!==token){client.close().catch(()=>{});return}
+ 
+ if(remember){
+ try{
+ await navigator.credentials.store(new PasswordCredential({id:loginId,password:loginPassword}))
+ }catch{
+ if(id===token)$('saveResult').textContent='Браузер не смог сохранить данные. Используйте менеджер паролей.'
+ }
+ if(id!==token){client.close().catch(()=>{});return}
+ }
+ session=client;delete client.options.secondFactorCode
+ cloud.reset();cloud.hidden=true;$('off').hidden=false;$('picker').hidden=false
+ $('mode').textContent='MEGA';touch();await rescan()
+ }catch(err){
+ if(client?.sid)client.close().catch(()=>{})
+ else if(client)client.ready.then(s=>s.close()).catch(()=>{})
+ if(id!==token)return
+ let msg=String(err)
+ notice.textContent=/EMFAREQUIRED|-26/.test(msg)?'Введите пароль повторно и добавьте код 2FA.':/ENOENT|EACCESS|invalid credentials/.test(msg)?'MEGA отклонила вход. Проверьте почту, пароль и код 2FA.':/EBLOCKED/.test(msg)?'MEGA ограничила доступ. Проверьте почту рабочего аккаунта.':'Вход не выполнен. Проверьте доступ к MEGA и подтверждение входа в почте.'
+ }finally{if(id===token)connect.disabled=false}
+}
+window.addEventListener('pagehide',forget)
+document.addEventListener('visibilitychange',()=>{if(deadline&&Date.now()>=deadline)forget()})
+</script></html>

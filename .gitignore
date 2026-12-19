@@ -1,0 +1,7 @@
+*.midx
+*.sqlite*
+.env*
+*.xlsx
+*.csv
+*.docx
+*.log
