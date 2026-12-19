@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-rhEEHtHzPPRaBPNfvshnT1MmgxKxggUmz3nslU11/2k='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-5HLoQGZLQa5SfQnj5vSbYkca6K+P3QF7mNXq7e8Xt6g='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -56,6 +56,10 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
 </div>
 <button id=refresh>Обновить список</button>
+<section style="padding:12px;margin:12px 0;background:#eff8f6"><b>Онлайн-индексация MEGA</b>
+<small style="display:block">Для выбранных .midx. Читает служебные таблицы и создаёт .dict, .post и .meta в тех же папках. Нужны место, трафик и право записи. Оставьте вкладку открытой.</small>
+<button id=buildOnline disabled style="background:#00695f;color:white;width:100%;margin-top:8px">Создать / продолжить</button>
+<button id=pauseOnline hidden>Пауза</button></section>
 <button id=buildFast disabled style="width:100%;background:#00695f;color:white;margin:10px 0">Создать .fast для выбранных</button>
 <small>Сохранить карту сегментов рядом с каждым .midx в MEGA. В общей папке она будет доступна её участникам.</small>
 <details><summary>Автодоиндексация от 64 МБ</summary><small>При поиске браузер запоминает адреса блоков для уже проверенных слов. На этом устройстве карта остаётся после выхода. До 16 файлов, всего до 64 МиБ.</small><button id=wipeBlocks>Очистить карты на устройстве</button><small id=wipeStatus role=status></small></details>
@@ -202,6 +206,185 @@ async function saveBlocks(map){
   map.disk=true
  }catch{map.disk=false}
 }
+// Group up to 32 segments by their 16-bit word bucket. Actual text is always
+// checked in the original index. No dictionary of plaintext words is stored.
+const pageBytes=65536
+function onlinePrefix(f){return f.node.name+'.'+f.uid+'.v3'}
+function ensurePart(ok){if(!ok)throw Error('Неверная часть ускорителя')}
+async function compressed(bytes,unpack=false){
+ const stream=new Blob([bytes]).stream().pipeThrough(unpack?new DecompressionStream('gzip'):new CompressionStream('gzip')).getReader()
+ let size=0,chunks=[]
+ for(;;){
+  const {value,done}=await stream.read();if(done)break
+  if((size+=value.length)>8*1024*1024){await stream.cancel();throw Error('Слишком большой словарь')}
+  chunks.push(value)
+ }
+ return new Uint8Array(await new Blob(chunks).arrayBuffer())
+}
+async function sideBytes(n){
+ ensurePart(n&&n.size>0&&n.size<=8388608)
+ return new Uint8Array(await remote(n,n.name,token).slice(0,n.size).arrayBuffer())
+}
+async function indexStamp(f,m){return fingerprint(fastHeader(f,m))}
+async function parseDict(node,stamp,first,files){
+ const bytes=await sideBytes(node)
+ ensurePart(bytes.length>32&&(await digestFast(bytes.subarray(32))).every((v,i)=>v===bytes[i]))
+ const data=await compressed(bytes.subarray(32),true),view=new DataView(data.buffer)
+ const size=view.getUint32(0,true),info=JSON.parse(dec.decode(data.subarray(4,4+size)))
+ const post=files.get(info.post)
+ ensurePart(info.stamp===stamp&&info.first===first&&info.count>=1&&info.count<=32&&Number.isInteger(info.count)&&post&&post.size===info.size&&post.nodeId===info.id)
+ ensurePart(data.length===4+size+65537*4+info.count*1025*8)
+ return {info,post,view,dir:4+size}
+}
+async function readManifest(f,m,files,stamp){
+ const manifest=JSON.parse(dec.decode(await sideBytes(files.get(onlinePrefix(f)+'.meta'))))
+ ensurePart(manifest.stamp===stamp&&Array.isArray(manifest.parts))
+ let next=0
+ for(const p of manifest.parts){
+  ensurePart(p.first===next&&Number.isInteger(p.count)&&p.count>0&&p.count<=32&&typeof p.dict==='string')
+  next+=p.count
+ }
+ ensurePart(next===m.Segments.length)
+ return manifest.parts
+}
+async function onlineLookup(f,m,hashes,alive){
+ const files=f.onlineFiles,stamp=await indexStamp(f,m)
+ const parts=await readManifest(f,m,files,stamp)
+ let current,job
+ async function load(part){
+  ensurePart(alive())
+  const {info,post,view,dir}=await parseDict(files.get(part.dict),stamp,part.first,files)
+  ensurePart(info.count===part.count)
+  const file=remote(post,post.name,token),pages=new Map()
+  async function page(i){
+   if(!pages.has(i))pages.set(i,(async()=>{
+    ensurePart(alive())
+    const data=new Uint8Array(await file.slice(i*pageBytes,Math.min(file.size,(i+1)*pageBytes)).arrayBuffer())
+    ensurePart(await fingerprint(data)===info.hashes[i])
+    return new DataView(data.buffer)
+   })())
+   return pages.get(i)
+  }
+  const ranges=hashes.map(h=>[view.getUint32(dir+4*h,true),view.getUint32(dir+4*h+4,true)]).sort((x,y)=>x[1]-x[0]-y[1]+y[0])
+  let ids
+  for(const [a,b] of ranges){
+   ensurePart(a<=b&&b*2<=file.size&&b-a<=info.count*1024)
+   const keep=new Set()
+   for(let pos=a;pos<b;){
+    const i=Math.floor(pos*2/pageBytes),d=await page(i)
+    for(const stop=Math.min(b,(i+1)*pageBytes/2);pos<stop;pos++){
+     const x=d.getUint16(pos*2%pageBytes,true)
+     ensurePart(x<info.count*1024)
+     if(!ids||ids.has(x))keep.add(x)
+    }
+   }
+   ids=keep;if(!ids.size)break
+  }
+  const groups=Array.from({length:info.count},()=>({ids:[],positions:new Map()}))
+  for(const x of ids){
+   const s=x>>10,id=x%1024,g=groups[s],off=dir+65537*4+8*(s*1025+id)
+   const start=Number(view.getBigUint64(off,true)),end=Number(view.getBigUint64(off+8,true))
+   ensurePart(start>=16&&end>start&&end<=m.Segments[part.first+s])
+   const row=g.positions.row??=[]
+   g.positions.set(id,row.length);row.push(id,start,end);g.ids.push(id)
+  }
+  for(const g of groups)g.ids.sort((a,b)=>a-b)
+  return groups
+ }
+ return async index=>{
+  const p=parts.find(p=>index>=p.first&&index<p.first+p.count)
+  if(current!==p){current=p;job=load(p)}
+  return (await job)[index-p.first]
+ }
+}
+async function buildOnline(f,progress,alive){
+ const parent=f.node.parent,files=f.onlineFiles,prefix=onlinePrefix(f)
+ let root=parent;while(root.parent)root=root.parent
+ if(root!==catalogue.roots[0]&&(!root.writableShare||!parent.storage.shareKeys[root.nodeId]))throw Error('Нужно право записи в общей папке MEGA.')
+ function guard(){if(!alive())throw Error('Пауза. Готовые части сохранены.')}
+ async function read(pos,len){
+  guard();ensurePart(Number.isSafeInteger(pos)&&pos>=0&&len>0&&len<=16777216&&pos+len<=f.size)
+  const b=await f.slice(pos,pos+len).arrayBuffer();ensurePart(b.byteLength===len);return new DataView(b)
+ }
+ async function upload(name,data){
+  guard()
+  if(parent.children.some(n=>n.name===name))throw Error('Имя занято. Обновите список MEGA.')
+  const file=await timed(parent.upload({name,size:data.length},data).complete)
+  ensurePart(file&&file.nodeId&&file.size===data.length)
+  if(!parent.children.includes(file))parent.children.push(file)
+  files.set(name,file)
+  return file
+ }
+ const head=await read(0,16),end=Number(head.getBigUint64(8,true))
+ ensurePart(dec.decode(head).startsWith('MINIIDX1'))
+ const m=JSON.parse(dec.decode(await read(end,f.size-end))),stamp=await indexStamp(f,m)
+ const total=m.Segments.length,parts=[]
+ ensurePart(total>0)
+ if(files.has(prefix+'.meta')){
+  await readManifest(f,m,files,stamp);return 'Уже создано'
+ }
+ let first=0
+ while(first<total){
+  guard()
+  const stem=prefix+'.'+first,dict=stem+'.dict'
+  if(files.has(dict)){
+   const {info}=await parseDict(files.get(dict),stamp,first,files)
+   parts.push({first,count:info.count,dict});first+=info.count;progress(first,total,'Проверено');continue
+  }
+  const tables=[],counts=new Uint32Array(65537)
+  let entries=0,bytes=0
+  while(first+tables.length<total&&tables.length<32&&bytes<12582912){
+   const base=m.Segments[first+tables.length]
+   const head=await read(base,Math.min(end-base,288*1024)),n=head.getUint32(0,true),dir=4+n*8
+   ensurePart(n>=2&&n<=1025)
+   const len=head.getUint32(dir+65536*4,true),addr=dir+65537*4
+   ensurePart(len<=65536*(n-1)&&base+addr+len*2<=end)
+   if(len>8388608)throw Error('Сегмент слишком плотный. Доступен обычный поиск.')
+   if(tables.length&&bytes+len*2>16777216)break
+   const list=len?await read(base+addr,len*2):null
+   ensurePart(head.getUint32(dir,true)===0)
+   for(let h=0;h<65536;h++){
+    const count=head.getUint32(dir+4*h+4,true)-head.getUint32(dir+4*h,true)
+    ensurePart(count>=0&&count<n);counts[h+1]+=count
+   }
+   tables.push({head,n,dir,list});entries+=len;bytes+=len*2+head.byteLength
+   progress(first+tables.length,total,'Чтение таблиц')
+  }
+  const count=tables.length,post=new Uint8Array(Math.max(2,entries*2)),pv=new DataView(post.buffer)
+  for(let i=1;i<counts.length;i++)counts[i]+=counts[i-1]
+  const cursor=counts.slice()
+  for(let s=0;s<count;s++){
+   guard()
+   const {head,n,dir,list}=tables[s]
+   for(let h=0;h<65536;h++){
+    const stop=head.getUint32(dir+4*h+4,true)
+    for(let j=head.getUint32(dir+4*h,true);j<stop;j++){
+     const id=list.getUint16(2*j,true);ensurePart(id<n-1)
+     pv.setUint16(2*cursor[h]++,s*1024+id,true)
+    }
+   }
+   if(!(s%4))await new Promise(r=>setTimeout(r,0))
+  }
+  const hashes=[]
+  for(let pos=0;pos<post.length;pos+=pageBytes)hashes.push(await fingerprint(post.subarray(pos,pos+pageBytes)))
+  progress(first+count,total,'Сохранение части '+(parts.length+1))
+  const postName=stem+'.'+(await fingerprint(post)).slice(0,16)+'.post'
+  const file=files.get(postName)||await upload(postName,post)
+  ensurePart(file.size===post.length)
+  const meta=enc.encode(JSON.stringify({stamp,first,count,post:postName,id:file.nodeId,size:file.size,hashes}))
+  const data=new Uint8Array(4+meta.length+65537*4+count*1025*8),dv=new DataView(data.buffer)
+  dv.setUint32(0,meta.length,true);data.set(meta,4)
+  for(let i=0;i<counts.length;i++)dv.setUint32(4+meta.length+4*i,counts[i],true)
+  tables.forEach(({head,n},i)=>data.set(new Uint8Array(head.buffer,4,n*8),4+meta.length+65537*4+i*1025*8))
+  const zipped=await compressed(data),out=new Uint8Array(32+zipped.length)
+  out.set(await digestFast(zipped));out.set(zipped,32)
+  await upload(dict,out)
+  parts.push({first,count,dict});first+=count;progress(first,total,'Сохранено')
+ }
+ await upload(prefix+'.meta',enc.encode(JSON.stringify({stamp,parts})))
+ f.node.onlineReady=true
+ return 'Готово • частей: '+parts.length
+}
 async function* find(f,keys,report=()=>{},alive=()=>true,resume=null){
 async function read(a,n){if(!alive())throw Error("Отменено");if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Неверные границы индекса')
 let b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!==n)throw Error('Ошибка чтения');return new DataView(b)}
@@ -209,19 +392,24 @@ const u=(b,i=0)=>Number(b.getBigUint64(i,true)),h=await read(0,16)
 if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс MiniIndex')
 let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
 if(!Array.isArray(m.Segments))throw Error('Нет списка сегментов')
-let bits=null
+let bits=null,online=null,accelerated=0
 if(!resume){
  f.fastInfo='';f.fastInvalid=false
- if(f.fast)try{
+ if(f.onlineFiles?.has(onlinePrefix(f)+'.meta'))try{
+  online=await onlineLookup(f,m,[...new Set(keys.map(hash))],alive)
+ }catch{f.fastInfo=' • Онлайн-карта недоступна, обычный поиск'}
+ if(!online&&f.fast)try{
   if(f.fast.size>fastLimit)throw Error()
   const side=remote(f.fast,f.fast.name,token)
   bits=await checkFast(f,m,await side.slice(0,side.size).arrayBuffer())
  }catch{f.fastInvalid=true;f.fastInfo=' • .fast не прошёл проверку, обычный поиск'}
 }
 const hashes=[...new Set(keys.map(hash))]
-const saved=resume?null:await loadBlocks(f,m)
+const saved=resume||online?null:await loadBlocks(f,m)
 let skipped=0
 async function plan(base,index){
+ if(online)try{const result=await online(index);accelerated++;return result}
+ catch{f.fastInfo=' • Часть карты недоступна, обычный поиск для пропусков'}
  if(bits&&hashes.some(h=>!(bits[index*fastStride+(h>>3)]&(1<<(h&7))))){skipped++;return {ids:[]}}
  let table,n,dir,ids
  const ordered=saved?[...hashes].sort((a,b)=>(saved.rows.get(index*65536+a)?.length??Infinity)-(saved.rows.get(index*65536+b)?.length??Infinity)):hashes
@@ -340,6 +528,7 @@ if(resume)return
 }
 }
 }
+if(online)f.fastInfo+=' • По онлайн-карте: '+accelerated+' из '+segments.length
 if(bits)f.fastInfo=' • .fast пропустил сегментов: '+skipped+' из '+segments.length
 if(saved&&alive()){
  await saveBlocks(saved)
@@ -547,7 +736,7 @@ function remote(node,name,id){
  cache.splice(cache.indexOf(hit),1);cache.unshift(hit)
  return hit.bytes.slice(a-hit.start,b-hit.start)
 }
- const small=node.size<=4*1024*1024
+ const small=node.size<=4*1024*1024&&(!name.endsWith(".post")||node.size<=pageBytes)
  const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+(node.size>=268435456?12288:32768)))
  try{
  const data=await limitedRead(async()=>{
@@ -572,7 +761,7 @@ function remote(node,name,id){
  }})}
 }
 let session=null,folders=[],deadline=0
-function clearCloud(){lastScan=0;creatingFast=false;$('fastLog').replaceChildren();
+function clearCloud(){lastScan=0;buildingOnline=false;$('pauseOnline').hidden=true;creatingFast=false;$('fastLog').replaceChildren();
  token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;picked.clear()
  cursor=null;chosen.clear();$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
  for(let id of ['account','summary','health','crumbs','entries','list'])$(id).replaceChildren()
@@ -738,6 +927,7 @@ async function snapshot(client){
 }
 const isIndex=n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())
 function selection(){
+ $('buildOnline').disabled=creatingFast||!chosen.size
  $('buildFast').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
@@ -753,7 +943,7 @@ function checkRow(n,name,full=false){
  c.type='checkbox';c.value=n.nodeId;c.checked=chosen.has(n.nodeId)
  c.onchange=()=>{touch();if(!session)return;if(c.checked)chosen.add(n.nodeId);else chosen.delete(n.nodeId);selection()}
  span.textContent=name
- if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n)+(n.hasFast?' • .fast':'');span.append(meta)}
+ if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n)+(n.onlineReady?' • Онлайн-карта':n.hasFast?' • .fast':'');span.append(meta)}
  l.append(c,span);return l
 }
 function sizeOf(n){return n.size>=1048576?(n.size/1048576).toFixed(1)+' МБ':Math.ceil((n.size||0)/1024)+' КБ'}
@@ -800,19 +990,51 @@ function renderScan(){
  token++;cache=[];iter=null;sources=[]
  const ids=new Set()
  for(const {node,path} of folders){
-  const sidecars=new Map(node.children.filter(n=>!n.directory&&n.name?.endsWith('.fast')).map(n=>[n.name,n]))
+  const sidecars=new Map(node.children.filter(n=>!n.directory&&/\.(fast|post|dict|meta)$/.test(n.name||'')).map(n=>[n.name,n]))
   for(const n of node.children)if(isIndex(n)&&!ids.has(n.nodeId)){
   ids.add(n.nodeId)
   const f=remote(n,path+' / '+n.name,token)
-  f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
+  f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.onlineFiles=sidecars;n.onlineReady=sidecars.has(onlinePrefix(f)+'.meta');f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
  }}
  for(const key of chosen)if(!ids.has(key))chosen.delete(key)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 2.6 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.0 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection()
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
 let creatingFast=false
+let buildingOnline=false,pauseBuild=false
+$('pauseOnline').onclick=()=>{pauseBuild=true;$('pauseOnline').textContent='Останавливаю…'}
+$('buildOnline').onclick=async()=>{
+ touch()
+ const selected=sources.filter(f=>f.on)
+ if(!session||creatingFast||scanning||!selected.length)return
+ const gen=token,alive=()=>gen===token&&!!session&&!pauseBuild
+ creatingFast=buildingOnline=true;pauseBuild=false
+ $('refresh').disabled=$('buildOnline').disabled=$('buildFast').disabled=true
+ $('pauseOnline').hidden=false;$('pauseOnline').textContent='Пауза'
+ const log=$('fastLog');log.replaceChildren()
+ try{
+  for(const f of selected){
+   if(!alive())break
+   const line=document.createElement('p');log.append(line)
+   const status=(done,n,msg)=>{line.textContent=f.node.name+' • '+msg+' • '+Math.min(99,Math.floor(done*100/n))+'% ('+done+'/'+n+')'}
+   line.textContent=f.node.name+' • Проверка'
+   try{
+    const result=await buildOnline(f,status,alive)
+    line.textContent=f.node.name+' • '+result+' • 100%'
+    if(gen===token)browse(cursor)
+   }catch(e){line.textContent=f.node.name+' • '+(pauseBuild?'Пауза. Нажмите «Создать / продолжить» для возобновления.':e.message+' Обновите список и повторите.')}
+  }
+ }finally{
+  if(gen===token){
+   creatingFast=buildingOnline=false
+   $('pauseOnline').hidden=true;$('refresh').disabled=false
+   $('buildFast').disabled=$('buildOnline').disabled=!chosen.size
+  }
+ }
+}
+
 function getFastName(n){return n.name+'.fast'}
 function offerFast(element,name,out,reason){
  element.textContent=reason+' '
@@ -828,7 +1050,7 @@ $('buildFast').onclick=async()=>{
  const files=sources.filter(f=>f.on)
  if(!session||scanning||creatingFast||!files.length)return
  const generation=token,alive=()=>!!session&&token===generation
- creatingFast=true;$('buildFast').disabled=true;$('refresh').disabled=true
+ creatingFast=true;$('buildOnline').disabled=true;$('buildFast').disabled=true;$('refresh').disabled=true
  const log=$('fastLog');log.replaceChildren()
  try{
   for(const f of files){
@@ -861,7 +1083,7 @@ $('buildFast').onclick=async()=>{
    }catch(e){if(alive())line.textContent=name+' • '+e.message}
   }
  }finally{
-  if(alive()){creatingFast=false;$('buildFast').disabled=!chosen.size;$('refresh').disabled=false}
+  if(alive()){creatingFast=false;$('buildOnline').disabled=$('buildFast').disabled=!chosen.size;$('refresh').disabled=false}
  }
 }
 async function rescan(){
