@@ -1,4 +1,4 @@
-<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-i8e8+zgHKTU0GPzUdK1ezX1ReZfzU4eb1bpl5JIDtSs='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-WpiOrO6uv+rJy42Tbj6uDTifNhLMmBismNwy6vbL8dY='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f1f6fd;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#00376f;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e4efff;color:#004893;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#0057b8;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#0057b8;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#pagerEnd{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#0057b8;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -79,7 +79,7 @@ header span{background:#ffdd00;color:#073868}header small{color:white}h1{color:#
 </aside>
 <form id=search><textarea id=q rows=4 placeholder="Слово або номер" aria-label="Пошукові запити" aria-describedby=hint></textarea><button id=go>Знайти</button></form>
 <label id=notifyBox hidden><input type=checkbox id=notify> Сповістити про завершення у фоні</label><small id=notifyMsg role=status></small>
-<div id=statusBox><small id=hint>Вставте список, по одному запиту в рядку. Усі слова запиту мають бути в одному записі. Пошук виконується у вибраних індексах. Ctrl + Enter — почати.</small><div id=batchBox hidden><nav><b id=batchCount></b></nav><small>Виберіть запит, щоб переглянути результати. Повтори об’єднано.</small><div id=queries></div></div><div id=meter hidden><div class="searchProgress"><b id=percent role=status></b><button type=button id=stopSearch hidden>Зупинити пошук</button></div><progress id=track max=100 value=0 aria-label="Перебіг пошуку"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>За кожним індексом</summary><div id=logbook></div></details></div><div id=info role=status>Усі слова запиту мають бути в одному рядку.</div><form hidden class=pager id=pagerTop aria-label="Сторінки результатів"><button type=button id=prevTop aria-label="Попередня сторінка">‹</button><input id=numberTop type=number min=1 required inputmode=numeric aria-label="Номер сторінки"><span id=pagesTop></span><button id=jumpTop>Перейти</button><button type=button id=nextTop aria-label="Наступна сторінка">›</button></form></div><div id=bar hidden><span id=num></span><button id=all>Вибрати на сторінці</button><button id=empty>Зняти всі позначки</button><select id=scopeExport aria-label="Обсяг експорту"><option value=all>Усі результати</option><option value=picked>Лише позначені</option></select><button id=xlsx>Excel (.xlsx)</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button><small id=exportNote role=status></small></div><div id=out></div><form hidden class=pager id=pagerEnd aria-label="Сторінки результатів"><button type=button id=prevEnd aria-label="Попередня сторінка">‹</button><input id=numberEnd type=number min=1 required inputmode=numeric aria-label="Номер сторінки"><span id=pagesEnd></span><button id=jumpEnd>Перейти</button><button type=button id=nextEnd aria-label="Наступна сторінка">›</button></form>
+<div id=statusBox><small id=hint>Один запит на рядок. До 5 запитів одночасно, результати в одному списку. Усі слова запиту мають бути в одному записі. Пошук виконується у вибраних індексах. Ctrl + Enter — почати.</small><div id=batchBox hidden><nav><b id=batchCount></b></nav><small>Спільний список • Повторні запити об’єднано.</small></div><div id=meter hidden><div class="searchProgress"><b id=percent role=status></b><button type=button id=stopSearch hidden>Зупинити пошук</button></div><progress id=track max=100 value=0 aria-label="Перебіг пошуку"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>За кожним індексом</summary><div id=logbook></div></details></div><div id=info role=status>Усі слова запиту мають бути в одному рядку.</div><form hidden class=pager id=pagerTop aria-label="Сторінки результатів"><button type=button id=prevTop aria-label="Попередня сторінка">‹</button><input id=numberTop type=number min=1 required inputmode=numeric aria-label="Номер сторінки"><span id=pagesTop></span><button id=jumpTop>Перейти</button><button type=button id=nextTop aria-label="Наступна сторінка">›</button></form></div><div id=bar hidden><span id=num></span><button id=all>Вибрати на сторінці</button><button id=empty>Зняти всі позначки</button><select id=scopeExport aria-label="Обсяг експорту"><option value=all>Усі результати</option><option value=picked>Лише позначені</option></select><button id=xlsx>Excel (.xlsx)</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button><small id=exportNote role=status></small></div><div id=out></div><form hidden class=pager id=pagerEnd aria-label="Сторінки результатів"><button type=button id=prevEnd aria-label="Попередня сторінка">‹</button><input id=numberEnd type=number min=1 required inputmode=numeric aria-label="Номер сторінки"><span id=pagesEnd></span><button id=jumpEnd>Перейти</button><button type=button id=nextEnd aria-label="Наступна сторінка">›</button></form>
 <script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
 const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder()
 const words=s=>s.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[]
@@ -537,9 +537,10 @@ async function collectResults(jobs,gen){
   for(const p of job.parts){
    if(!valid())throw Error()
    let n=0
-   for await(const [name,where,row] of find(p.f,job.keys,()=>{},valid,p)){
+   for await(const [name,where,row,,ref] of find(p.f,p.keys||job.keys,()=>{},valid,p)){
     if(!valid())throw Error()
-    result.push({query:job.label||job.keys.join(' ')||'Уся база',name,where,row})
+    if(ref.hits<=(p.skip||0))continue
+    result.push({query:p.label||job.label||job.keys.join(' ')||'Уся база',name,where,row})
     if(result.length%100===0)$('exportNote').textContent='Підготовлено '+result.length+' з '+total
     if(++n===p.hits)break
    }
@@ -644,10 +645,11 @@ function hideStop(){
 }
 $('stopSearch').onclick=()=>{
  if(!searchEntries.length)return
+ if(!$('batchBox').hidden)$('batchCount').textContent='Зупинено • Завершено '+searchEntries.filter(e=>e.job?.done).length+' з '+searchEntries.length
  seq++
- completed=searchEntries.filter(e=>e.job).map(e=>e.job)
+ completed=[active]
  for(const entry of searchEntries){
-  if(!entry.job){entry.tab.textContent=entry.label+' · пропущено';continue}
+  if(!entry.job)continue
   if(!entry.job.done){
    entry.job.stopped=true
    if(entry.job.line)entry.job.line.textContent='Зупинено • '+entry.job.fileName
@@ -655,13 +657,14 @@ $('stopSearch').onclick=()=>{
   totals(entry.job)
  }
  $('strip').hidden=true;$('moving').textContent=''
+ totals(active)
  $('percent').textContent='Пошук зупинено • '+$('track').value+'%'
  $('step').textContent='Результати неповні. Знайдено рядків: '+completed.reduce((sum,j)=>sum+j.total,0)
  $('scopeExport').value='all'
  $('go').disabled=false
  hideStop();searchTitle('Пошук зупинено');sync()
 }
-function reset(){hideStop();document.title=baseTitle;searchNotice?.close();seq++;$('batchBox').hidden=true;completed=[];$('exportNote').textContent='';$('queries').replaceChildren();active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('out').replaceChildren();sync();for(const suffix of ['Top','End']){$('pager'+suffix).hidden=true;$('number'+suffix).dataset.current=''}$('go').disabled=false;$('info').textContent=''}
+function reset(){hideStop();document.title=baseTitle;searchNotice?.close();seq++;$('batchBox').hidden=true;completed=[];$('exportNote').textContent='';active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('out').replaceChildren();sync();for(const suffix of ['Top','End']){$('pager'+suffix).hidden=true;$('number'+suffix).dataset.current=''}$('go').disabled=false;$('info').textContent=''}
 function excel(row,f){
  if(!f.dates)return row
  return row.replace(/^(\d{5}(?:\.\d+)?)(?= \||$)/,raw=>{
@@ -674,9 +677,10 @@ function draw(value){
 let [name,loc,raw,source]=value,row=raw.replace(/[ \t]*\|[ \t]*/g,'   ').replace(/\t/g,'   '),a=document.createElement('article'),b=document.createElement('b'),t=document.createElement('small'),p=document.createElement('p'),c=document.createElement('button')
 loc=String(loc).replace(/^sheet(\d+)\.xml \/ (\d+)$/i,'$2, аркуш $1')
 b.textContent=name;t.textContent=(/\.docx$/i.test(name)?'Абзац ':'Рядок ')+loc;p.textContent=row;c.textContent='Копіювати';c.onclick=async()=>{try{await navigator.clipboard.writeText(row);c.textContent='Скопійовано'}catch{c.textContent='Виділіть текст вручну'}}
-let checkbox=document.createElement('input'),label=document.createElement('label'),key=source+':'+loc+':'+raw
+let checkbox=document.createElement('input'),label=document.createElement('label'),key=JSON.stringify([source,loc,raw,value[5]])
 checkbox.type='checkbox';checkbox.checked=picked.has(key)
-checkbox.onchange=(refresh=true)=>{if(checkbox.checked)picked.set(key,{query:active?.label||active?.keys.join(' ')||'Уся база',name,where:t.textContent,row});else picked.delete(key);if(refresh)sync()}
+checkbox.onchange=(refresh=true)=>{if(checkbox.checked)picked.set(key,{query:value[5]||active?.label||active?.keys.join(' ')||'Уся база',name,where:t.textContent,row});else picked.delete(key);if(refresh)sync()}
+if(value[5]){const tag=document.createElement('small');tag.textContent='Запит • '+value[5];a.append(tag)}
 label.append(checkbox,b);a.append(label,t,p,c);
 if(/�|[а-яіїєґ]\?+[а-яіїєґ]/iu.test(row)){
  const warn=document.createElement('small')
@@ -686,11 +690,6 @@ if(/�|[а-яіїєґ]\?+[а-яіїєґ]/iu.test(row)){
 $('out').append(a)}
 const pageSize=50
 function totals(job){
- if(job.tab){
-  job.tab.textContent=job.label+' · '+job.total+(job.stopped?' · зупинено':job.done?(job.failed?' ⚠':''):' …')
-  job.tab.disabled=false
-  job.tab.setAttribute('aria-pressed',String(job===active))
- }
  if(job!==active)return
  const pages=Math.ceil(job.total/pageSize),from=(job.page-1)*pageSize
  $('info').textContent=job.loading?'Відкриваю сторінку '+job.loading+'…':'Знайдено рядків: '+job.total+(job.total?' • Показано '+(from+1)+'–'+(from+job.shown):'')
@@ -722,9 +721,9 @@ async function showPage(page){
   }
   for(let j=lo;j<job.parts.length&&job.parts[j].start<stop;j++){
    const p=job.parts[j],limit=Math.min(p.hits,stop-p.start)
-   for await(const value of find(p.f,job.keys,()=>{},()=>active===job,p)){
+   for await(const value of find(p.f,p.keys||job.keys,()=>{},()=>active===job,p)){
     if(active!==job)return
-    const hit=value[4].hits
+    const hit=value[4].hits-(p.skip||0);if(hit<=0)continue;value[5]=p.label
     if(p.start+hit>start)rows.push(value)
     if(hit>=limit)break
    }
@@ -830,10 +829,25 @@ function saveQuerySoon(job,f,q,parts,line){
  }
  queryWrites.get(q.name).then(state)
 }
+function appendBatch(job,part,count,rows){
+ const list=job.batch.list,first=list.total
+ const last=list.parts.at(-1)
+ if(last&&last.origin===part)last.hits+=count
+ else list.parts.push({f:part.f,id:part.id,base:part.base,keys:job.keys,label:job.label,skip:part.hits-count,start:first,hits:count,origin:part})
+ list.total+=count
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i],page=Math.floor((first+i)/pageSize)+1
+  row[5]=job.label
+  if(list.loading===page)list.incoming.push(row)
+  if(list.page===page){draw(row);list.shown++}
+ }
+ if(first<pageSize)sync()
+ if(count>1||first<pageSize||first%pageSize<1||list.total%pageSize===0)totals(list)
+}
 async function useQuery(job,f,q,start,alive){
  const data=await readQuery(f,q)
  if(!data||!alive())return false
- const rows=[],limit=Math.min(data.total,Math.max(0,pageSize-start))
+ const rows=[],limit=Math.min(data.total,Math.max(0,pageSize-(job.batch?.list.total??start)))
  for(let i=0;i<data.parts.length&&rows.length<limit;i+=5){
   const batch=data.parts.slice(i,i+5).filter(p=>p.start<limit)
   const chunks=await Promise.all(batch.map(async p=>{
@@ -851,7 +865,10 @@ async function useQuery(job,f,q,start,alive){
  }
  ensurePart(rows.length===limit)
  if(!alive())return false
- for(const p of data.parts){p.start+=start;job.parts.push(p)}
+ for(const p of data.parts){
+  if(job.batch)appendBatch(job,p,p.hits,rows.slice(p.start,p.start+p.hits))
+  p.start+=start;job.parts.push(p)
+ }
  job.total+=data.total
  if(job===active&&job.page===1)for(const row of rows){draw(row);job.shown++}
  if(job.loading===1)job.incoming.push(...rows)
@@ -861,7 +878,7 @@ async function useQuery(job,f,q,start,alive){
 async function runSearch(keys,files,entry={},index=0,num=1){
  const began=performance.now();const job={...entry,generation:seq,keys,page:1,total:0,shown:0,parts:[],loading:0}
  entry.job=job
- if(!index){if(num===1)searchEntries=[entry];$('stopSearch').hidden=false;active=job;searchTitle("0%")}
+ if(!index){if(num===1)searchEntries=[entry];$('stopSearch').hidden=false;active=job.batch?.list||job;searchTitle("0%")}
  const alive=()=>job.generation===seq
  const prefix=num>1?'Запит '+(index+1)+' з '+num+' • ':'' 
  $('go').disabled=true;$('meter').hidden=false;$('meter').className='';$('records').open=false;$('strip').hidden=false
@@ -874,8 +891,11 @@ async function runSearch(keys,files,entry={},index=0,num=1){
   $('moving').textContent=('Пошук • '+title+'     •     ').repeat(4)
   const report=(seg,len,b,n)=>{
    if(!alive())return
-   const pct=Math.min(99,Math.floor(100*(index+(ok+(len?(seg+(n?b/n:0))/len:0))/files.length)/num))
-   $('percent').textContent=prefix+pct+'% • Індекс '+(ok+failed+1)+' з '+files.length
+   const frac=(ok+failed+(len?(seg+(n?b/n:0))/len:0))/files.length
+   const batch=job.batch
+   if(batch){batch.progress+=frac-(job.frac||0);job.frac=frac}
+   const pct=Math.min(99,Math.floor(100*(batch?batch.progress/num:frac)))
+   $('percent').textContent=pct+'% • '+(batch?'Запитів завершено: '+batch.done+' з '+num:'Індекс '+(ok+failed+1)+' з '+files.length)
    searchTitle(pct+'%');$('track').value=pct
    $('step').textContent=title+(len?' • Сегмент '+(seg+1)+' з '+len+(n?' • Блок '+(b+1)+' з '+n:''):' • Відкриваю індекс')
   }
@@ -899,6 +919,7 @@ async function runSearch(keys,files,entry={},index=0,num=1){
     const ref=value[4]
     if(ref.hits===1)job.parts.push({f,base:ref.base,id:ref.id,hits:0,start:job.total})
     const part=job.parts.at(-1);part.hits++;job.total++
+    if(job.batch){appendBatch(job,part,1,[value]);continue}
     if(job.loading&&job.total>(job.loading-1)*pageSize&&job.total<=job.loading*pageSize)job.incoming.push(value)
     if(job===active&&job.total>(job.page-1)*pageSize&&job.total<=job.page*pageSize){draw(value);job.shown++;sync()}
     if(job.total<=pageSize||job.total%pageSize===1||job.total%pageSize===0)totals(job)
@@ -937,28 +958,28 @@ $('search').onsubmit=async e=>{e.preventDefault();touch()
  if(entries.length===1)return runSearch(entries[0].keys,selected,entries[0])
  searchEntries=entries
  const generation=seq,began=performance.now()
+ const list={generation,keys:[],page:1,total:0,shown:0,parts:[],loading:0}
+ const batch={list,done:0,progress:0}
  $('batchBox').hidden=false
- $('batchCount').textContent='Опрацьовано 0 з '+entries.length
- for(const entry of entries){
-  const tab=entry.tab=document.createElement('button')
-  tab.disabled=true;tab.textContent=entry.label+' · у черзі';$('queries').append(tab)
-  tab.onclick=async()=>{
-   touch()
-   if((seq!==generation&&!completed.includes(entry.job))||!entry.job||active?.loading||entry.job===active)return
-   active=entry.job
-   $('out').replaceChildren();active.shown=0;sync()
-   for(const item of entries)if(item.job)totals(item.job)
-   if(active.total)await showPage(active.page)
+ let next=0
+ function status(){
+  $('batchCount').textContent='Завершено '+batch.done+' з '+entries.length+' • У роботі: '+(next-batch.done)
+ }
+ async function worker(){
+  while(seq===generation&&next<entries.length){
+   const i=next++,entry=entries[i]
+   entry.batch=batch;status()
+   await runSearch(entry.keys,selected,entry,i,entries.length)
+   if(seq!==generation)return
+   batch.progress+=1-(entry.job.frac||0)
+   batch.done++;status();totals(list)
   }
  }
- for(let i=0;i<entries.length;i++){
-  if(seq!==generation)return
-  await runSearch(entries[i].keys,selected,entries[i],i,entries.length)
-  if(seq===generation)$('batchCount').textContent='Опрацьовано '+(i+1)+' з '+entries.length
- }
+ await Promise.all(Array.from({length:Math.min(5,entries.length)},worker))
  if(seq!==generation)return
- finishResults(entries.map(e=>e.job))
  const errors=entries.reduce((n,e)=>n+e.job.failed,0)
+ list.done=true;list.failed=errors
+ finishResults([list])
  $('strip').hidden=true;$('moving').textContent='';$('go').disabled=false
  $('track').value=Math.floor(100*(1-errors/(entries.length*selected.length)))
  $('meter').className=errors?'bad':''
@@ -1310,7 +1331,7 @@ function renderScan(){
  sources.sort((a,b)=>a.name.localeCompare(b.name,"uk",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Провідник 4.3 • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
+ $('health').textContent='Провідник 4.4 • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'':'В отриманому списку немає .midx. Перевірте вхідні папки.'
 }
