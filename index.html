@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-TYwgrar19UY81JsyHbgHnHvfZbT6zkWLH6kw5ph6ZIk='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-EEbHnNdxVgebIsJseazByvCQMGWF63eNC6uuWQA68bw='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#pagerEnd{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -42,9 +42,11 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 #pinned #summary{display:block;font-size:14px}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.choices button#clearChosen,.choices button#toggle{margin:0;padding:7px 10px;font-size:14px}#list{max-height:min(38vh,380px);overflow:auto}#list label:has(:checked){color:#006459}#list label+label{border-top:1px solid #dbeae8}
 .pager{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 0;scroll-margin-top:12px}
 .pager input{flex:none;width:78px;text-align:center;padding:8px 4px}.pager button{padding:8px 12px;min-height:42px;font-size:14px}.pager button[type=button]{font-size:23px;line-height:1;min-width:40px}.pager span{font-size:14px}
+#q{min-width:0;flex:1;font:inherit;border:1px solid #cedae6;border-radius:12px;padding:11px;resize:vertical}#queries{display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto;margin:10px 0}#queries button{max-width:100%;text-align:left;font-size:14px;padding:8px 11px;white-space:normal;overflow-wrap:anywhere}#queries button[aria-pressed=true]{background:#00695f;color:white}#hint{display:block;margin:6px 0}
+#batchBox{background:white;border-radius:14px;margin:12px 0;padding:12px}#batchBox nav{flex-wrap:wrap}#csv{padding:8px;font-size:14px}#queries{display:block;max-height:290px}#queries button,#queries .titles{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 58px 85px;gap:6px;padding:10px 7px;align-items:center;margin:3px 0;font-size:13px}#queries .titles{position:sticky;top:0;background:white;color:#506478;font-weight:bold;z-index:1}#queries span:nth-child(2){text-align:center}#queries span:last-child{text-align:right}
 </style>
 <header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
-<h1>Поиск по документам</h1>
+<h1>Глобальный поиск</h1>
 <aside><section><nav><b>Рабочий аккаунт MEGA</b><button id=off hidden>Выйти</button></nav>
 <form id=cloud method=post autocomplete=on>
 <small>Приложение использует неофициальную библиотеку MEGAJS в браузере. Сеанс даёт доступ ко всему аккаунту. Используйте отдельный аккаунт для поиска.</small>
@@ -72,8 +74,8 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
 </aside>
-<form id=search><input type=search id=q placeholder="Слово или номер" aria-label="Запрос"><button id=go>Найти</button></form>
-<div id=statusBox><div id=meter hidden><b id=percent></b><progress id=track max=100 value=0 aria-label="Выполнение поиска"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>По каждому индексу</summary><div id=logbook></div></details></div><div id=info role=status>Все слова запроса должны быть в одной строке.</div><form hidden class=pager id=pagerTop aria-label="Страницы результатов"><button type=button id=prevTop aria-label="Предыдущая страница">‹</button><input id=numberTop type=number min=1 required inputmode=numeric aria-label="Номер страницы"><span id=pagesTop></span><button id=jumpTop>Перейти</button><button type=button id=nextTop aria-label="Следующая страница">›</button></form></div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><form hidden class=pager id=pagerEnd aria-label="Страницы результатов"><button type=button id=prevEnd aria-label="Предыдущая страница">‹</button><input id=numberEnd type=number min=1 required inputmode=numeric aria-label="Номер страницы"><span id=pagesEnd></span><button id=jumpEnd>Перейти</button><button type=button id=nextEnd aria-label="Следующая страница">›</button></form>
+<form id=search><textarea id=q rows=4 placeholder="Слово или номер" aria-label="Поисковые запросы" aria-describedby=hint></textarea><button id=go>Найти</button></form>
+<div id=statusBox><small id=hint>Вставьте список, по одному запросу на строку. Все слова строки должны совпасть в одной записи. Поиск по отмеченным индексам. Ctrl + Enter — начать.</small><div id=batchBox hidden><nav><b id=batchCount></b><button id=csv>Сводка CSV</button></nav><small>Нажмите на запрос, чтобы открыть его результаты. Повторы объединены.</small><div id=queries></div></div><div id=meter hidden><b id=percent></b><progress id=track max=100 value=0 aria-label="Выполнение поиска"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>По каждому индексу</summary><div id=logbook></div></details></div><div id=info role=status>Все слова запроса должны быть в одной строке.</div><form hidden class=pager id=pagerTop aria-label="Страницы результатов"><button type=button id=prevTop aria-label="Предыдущая страница">‹</button><input id=numberTop type=number min=1 required inputmode=numeric aria-label="Номер страницы"><span id=pagesTop></span><button id=jumpTop>Перейти</button><button type=button id=nextTop aria-label="Следующая страница">›</button></form></div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><form hidden class=pager id=pagerEnd aria-label="Страницы результатов"><button type=button id=prevEnd aria-label="Предыдущая страница">‹</button><input id=numberEnd type=number min=1 required inputmode=numeric aria-label="Номер страницы"><span id=pagesEnd></span><button id=jumpEnd>Перейти</button><button type=button id=nextEnd aria-label="Следующая страница">›</button></form>
 <script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
 const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder()
 const words=s=>s.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[]
@@ -528,7 +530,7 @@ $('pdf').onclick=()=>report('pdf')
 $('word').onclick=()=>report('word')
 
 let active=null
-function reset(){seq++;active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('out').replaceChildren();sync();for(const suffix of ['Top','End']){$('pager'+suffix).hidden=true;$('number'+suffix).dataset.current=''}$('go').disabled=false;$('info').textContent=''}
+function reset(){seq++;$('batchBox').hidden=true;$('csv').onclick=null;$('queries').replaceChildren();active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('out').replaceChildren();sync();for(const suffix of ['Top','End']){$('pager'+suffix).hidden=true;$('number'+suffix).dataset.current=''}$('go').disabled=false;$('info').textContent=''}
 function excel(row,f){
  if(!f.dates)return row
  return row.replace(/^(\d{5}(?:\.\d+)?)(?= \||$)/,raw=>{
@@ -553,6 +555,13 @@ if(/�|[а-яіїєґ]\?+[а-яіїєґ]/iu.test(row)){
 $('out').append(a)}
 const pageSize=50
 function totals(job){
+ if(job.tab){
+  job.matches.textContent=String(job.total)
+  job.state.textContent=job.done?(job.failed?'Ошибка':job.total?'Найдено':'Нет строк'):'Поиск…'
+  job.tab.disabled=false
+  job.tab.setAttribute('aria-pressed',String(job===active))
+ }
+ if(job!==active)return
  const pages=Math.ceil(job.total/pageSize),from=(job.page-1)*pageSize
  $('info').textContent=job.loading?'Открываю страницу '+job.loading+'…':'Найдено строк: '+job.total+(job.total?' • Показаны '+(from+1)+'–'+(from+job.shown):'')
  for(const suffix of ['Top','End']){
@@ -681,7 +690,7 @@ async function storeQuery(f,q,parts,generation){
 }
 function saveQuerySoon(job,f,q,parts,line){
  const state=msg=>{
-  if(job!==active)return
+  if(job.generation!==seq)return
   line.textContent=line.textContent.split(' • .qidx: ')[0]+' • .qidx: '+msg
  }
  state('сохранение…')
@@ -709,26 +718,29 @@ async function useQuery(job,f,q,start,alive){
  if(!alive())return false
  for(const p of data.parts){p.start+=start;job.parts.push(p)}
  job.total+=data.total
- if(job.page===1)for(const row of rows){draw(row);job.shown++}
+ if(job===active&&job.page===1)for(const row of rows){draw(row);job.shown++}
  if(job.loading===1)job.incoming.push(...rows)
  sync();totals(job)
  return true
 }
-async function runSearch(keys,files){
- const began=performance.now();const job=active={keys,page:1,total:0,shown:0,parts:[],loading:0}
- const alive=()=>job===active
+async function runSearch(keys,files,entry={},index=0,num=1){
+ const began=performance.now();const job={...entry,generation:seq,keys,page:1,total:0,shown:0,parts:[],loading:0}
+ entry.job=job
+ if(!index)active=job
+ const alive=()=>job.generation===seq
+ const prefix=num>1?'Запрос '+(index+1)+' из '+num+' • ':'' 
  $('go').disabled=true;$('meter').hidden=false;$('meter').className='';$('records').open=false;$('strip').hidden=false
  let ok=0,failed=0
  totals(job)
  for(const f of files){
   if(!alive())return
   const title=f.name.split(' / ').pop(),line=document.createElement('div'),start=job.total
-  $('logbook').append(line);line.textContent='Проверяется • '+f.name
+  $('logbook').append(line);line.textContent=prefix+'Проверяется • '+f.name
   $('moving').textContent=('Поиск • '+title+'     •     ').repeat(4)
   const report=(seg,len,b,n)=>{
    if(!alive())return
-   const pct=Math.min(99,Math.floor(100*(ok+(len?(seg+(n?b/n:0))/len:0))/files.length))
-   $('percent').textContent=pct+'% • Индекс '+(ok+failed+1)+' из '+files.length
+   const pct=Math.min(99,Math.floor(100*(index+(ok+(len?(seg+(n?b/n:0))/len:0))/files.length)/num))
+   $('percent').textContent=prefix+pct+'% • Индекс '+(ok+failed+1)+' из '+files.length
    $('track').value=pct
    $('step').textContent=title+(len?' • Сегмент '+(seg+1)+' из '+len+(n?' • Блок '+(b+1)+' из '+n:''):' • Открываю индекс')
   }
@@ -740,7 +752,7 @@ async function runSearch(keys,files){
     q=await queryFile(f,keys)
     if(q&&f.onlineFiles.has(q.name)){
      if(await useQuery(job,f,q,start,alive)){
-      ok++;line.textContent='✓ '+f.name+' • Найдено: '+(job.total-start)+' • .qidx: использована карта MEGA'
+      ok++;line.textContent=prefix+'✓ '+f.name+' • Найдено: '+(job.total-start)+' • .qidx: использована карта MEGA'
       continue
      }
     }
@@ -752,18 +764,20 @@ async function runSearch(keys,files){
     if(ref.hits===1)job.parts.push({f,base:ref.base,id:ref.id,hits:0,start:job.total})
     const part=job.parts.at(-1);part.hits++;job.total++
     if(job.loading&&job.total>(job.loading-1)*pageSize&&job.total<=job.loading*pageSize)job.incoming.push(value)
-    if(job.total>(job.page-1)*pageSize&&job.total<=job.page*pageSize){draw(value);job.shown++;sync()}
+    if(job===active&&job.total>(job.page-1)*pageSize&&job.total<=job.page*pageSize){draw(value);job.shown++;sync()}
     if(job.total<=pageSize||job.total%pageSize===1||job.total%pageSize===0)totals(job)
    }
    if(!alive())return
-   ok++;line.textContent='✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)+(f.fastInfo||'')+note
+   ok++;line.textContent=prefix+'✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)+(f.fastInfo||'')+note
    if(q)saveQuerySoon(job,f,q,job.parts.slice(firstPart),line)
   }catch(e){
    if(!alive())return
-   failed++;line.textContent='Ошибка • '+f.name+' • '+e.message+' • До ошибки найдено: '+(job.total-start)
+   failed++;line.textContent=prefix+'Ошибка • '+f.name+' • '+e.message+' • До ошибки найдено: '+(job.total-start)
   }
   totals(job)
  }
+ job.done=true;job.failed=failed;totals(job)
+ if(num>1)return
  $('strip').hidden=true;$('moving').textContent='';$('meter').className=failed?'bad':''
  $('track').value=Math.floor(100*ok/files.length)
  $('percent').textContent=failed?'Проверено не всё • Ошибок: '+failed:'100% • Поиск завершён'
@@ -776,7 +790,54 @@ $('search').onsubmit=async e=>{e.preventDefault();touch()
  reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length&&selected.length===1&&!$('q').value.trim()){
   await runSearch([],selected);return
  }
- if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':!$('q').value.trim()?'Для просмотра всей базы оставьте один индекс или введите запрос.':'Введите слово или номер';return}await runSearch(keys,selected)}
+ if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':!$('q').value.trim()?'Для просмотра всей базы оставьте один индекс или введите запрос.':'Введите слово или номер';return}
+ const unique=new Map()
+ for(const raw of $('q').value.split(/\r?\n/)){
+  const terms=words(raw),id=JSON.stringify([...new Set(terms)].sort())
+  if(terms.length&&!unique.has(id))unique.set(id,{keys:terms,label:raw.trim()})
+ }
+ const entries=[...unique.values()]
+ if(entries.length===1)return runSearch(entries[0].keys,selected)
+ const generation=seq,began=performance.now()
+ $('batchBox').hidden=false
+ $('batchCount').textContent='Обработано 0 из '+entries.length
+ const labels=document.createElement('div');labels.className='titles'
+ function cell(parent,text){const el=document.createElement('span');el.textContent=text;parent.append(el);return el}
+ for(const title of ['Запрос','Строк','Статус'])cell(labels,title)
+ $('queries').append(labels)
+ $('csv').onclick=()=>{
+  const quote=v=>{let t=String(v);if(/^\s*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+  const rows=[['Запрос','Найдено строк','Статус','Индексов выбрано','Ошибок'],...entries.map(e=>[e.label,e.job?.total??'',e.state.textContent,selected.length,e.job?.failed??''])]
+  save(new Blob(['\ufeff',rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv')
+ }
+ for(const entry of entries){
+  const tab=entry.tab=document.createElement('button')
+  tab.disabled=true;cell(tab,entry.label);entry.matches=cell(tab,'—');entry.state=cell(tab,'Очередь');$('queries').append(tab)
+  tab.onclick=async()=>{
+   touch()
+   if(seq!==generation||!entry.job||active?.loading||entry.job===active)return
+   active=entry.job
+   $('out').replaceChildren();active.shown=0;sync()
+   for(const item of entries)if(item.job)totals(item.job)
+   if(active.total)await showPage(active.page)
+  }
+ }
+ for(let i=0;i<entries.length;i++){
+  if(seq!==generation)return
+  await runSearch(entries[i].keys,selected,entries[i],i,entries.length)
+  if(seq===generation)$('batchCount').textContent='Обработано '+(i+1)+' из '+entries.length
+ }
+ if(seq!==generation)return
+ const errors=entries.reduce((n,e)=>n+e.job.failed,0)
+ $('strip').hidden=true;$('moving').textContent='';$('go').disabled=false
+ $('track').value=Math.floor(100*(1-errors/(entries.length*selected.length)))
+ $('meter').className=errors?'bad':''
+ $('percent').textContent=errors?'Проверено не всё • Ошибок: '+errors:'100% • Все запросы выполнены'
+ $('step').textContent='Запросов: '+entries.length+' • Индексов: '+selected.length+' • '+((performance.now()-began)/1000).toFixed(1)+' с'
+ $('records').open=!!errors
+ totals(active)
+}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();if(!$('go').disabled)$('search').requestSubmit()}}
 $('q').oninput=reset
 // Retire only the legacy persistent block cache from version 2.6.
 try{globalThis.caches?.delete('glaz-boga-blocks-v1').catch(()=>{})}catch{}
@@ -1105,7 +1166,7 @@ function renderScan(){
  sources.sort((a,b)=>a.name.localeCompare(b.name,"ru",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.8 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.9 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
