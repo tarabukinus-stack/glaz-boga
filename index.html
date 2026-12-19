@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-5HLoQGZLQa5SfQnj5vSbYkca6K+P3QF7mNXq7e8Xt6g='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-etZ644DIBJgaPYFXnlak4cvbytdzYaCvPWgutDguzBw='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -57,12 +57,9 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 </div>
 <button id=refresh>Обновить список</button>
 <section style="padding:12px;margin:12px 0;background:#eff8f6"><b>Онлайн-индексация MEGA</b>
-<small style="display:block">Для выбранных .midx. Читает служебные таблицы и создаёт .dict, .post и .meta в тех же папках. Нужны место, трафик и право записи. Оставьте вкладку открытой.</small>
+<small style="display:block">Для выбранных .midx. Читает служебные таблицы и создаёт .fast, .dict, .post и .meta в тех же папках. Нужны место, трафик и право записи. Оставьте вкладку открытой.</small>
 <button id=buildOnline disabled style="background:#00695f;color:white;width:100%;margin-top:8px">Создать / продолжить</button>
 <button id=pauseOnline hidden>Пауза</button></section>
-<button id=buildFast disabled style="width:100%;background:#00695f;color:white;margin:10px 0">Создать .fast для выбранных</button>
-<small>Сохранить карту сегментов рядом с каждым .midx в MEGA. В общей папке она будет доступна её участникам.</small>
-<details><summary>Автодоиндексация от 64 МБ</summary><small>При поиске браузер запоминает адреса блоков для уже проверенных слов. На этом устройстве карта остаётся после выхода. До 16 файлов, всего до 64 МиБ.</small><button id=wipeBlocks>Очистить карты на устройстве</button><small id=wipeStatus role=status></small></details>
 <div id=fastLog role=status style="font-size:14px;overflow-wrap:anywhere"></div>
 
 <div id=catalog hidden><p><b id=summary></b></p>
@@ -125,86 +122,8 @@ async function makeFast(f,progress,alive){
  out.set(await digestFast(out.subarray(0,-32)),len-32)
  return {out,m}
 }
-// A map contains only complete posting lists and compressed byte ranges.
-// Missing entries are unknown, never evidence that a word is absent.
-const mapStore='glaz-boga-blocks-v1',mapMemory=new Map()
-let mapEpoch=0
 async function fingerprint(bytes){
  return Array.from(await digestFast(bytes),v=>v.toString(16).padStart(2,'0')).join('')
-}
-// Store contiguous addresses as block lengths rather than repeating absolute offsets.
-function packRow(row){
- const packed=[]
- let last=-1,prev=0
- for(let i=0;i<row.length;i+=3){
-  const id=row[i],start=row[i+1],end=row[i+2]
-  if(!i||last+1!==id||prev!==start)packed.push(0,id,start)
-  packed.push(end-start);last=id;prev=end
- }
- return packed.length<row.length?{ranges:packed}:row
-}
-function unpackRow(data){
- if(Array.isArray(data))return data
- const row=[],arr=data.ranges
- let id,start
- for(let i=0;i<arr.length;i++){
-  if(!arr[i]){id=arr[++i];start=arr[++i];continue}
-  row.push(id++,start,start+arr[i]);start+=arr[i]
- }
- return row
-}
-async function loadBlocks(f,m){
- const epoch=mapEpoch
- if(!f.remote||!f.uid||!f.node||f.size<64*1024*1024)return null
- try{
-  const identity=await fingerprint(enc.encode(JSON.stringify([f.node.storage?.user||'',f.uid,f.node.timestamp||0,f.size,m.Modified,m.Segments])))
-  const url='https://glaz-boga.invalid/blocks/'+identity
-  let saved=mapMemory.get(url),disk=false
-  try{
-   const store=await caches.open(mapStore);disk=true
-   if(!saved){
-    const r=await store.match(url)
-    if(r){
-     const bytes=await r.arrayBuffer()
-     if(bytes.byteLength<=4194304&&await fingerprint(bytes)===r.headers.get('X-Map-Hash'))saved=dec.decode(bytes)
-    }
-   }
-  }catch{}
-  if(epoch!==mapEpoch)return null
-  const rows=new Map(saved?JSON.parse(saved):[])
-  let weight=0
-  for(const [key,row] of rows)weight+=32+(row.length??row.ranges.length)*12
-  return {epoch,url,rows,disk,used:0,added:0,put(k,raw){
-   const row=packRow(raw)
-   const cost=32+(row.length??row.ranges.length)*12
-   while(weight+cost>3600000&&rows.size){
-    let first
-    for(const [id,old] of rows){
-     if((old.length??old.ranges.length)>=Math.min(256,(row.length??row.ranges.length)>>1)){first=id;break}
-    }
-    if(first===undefined)return
-    const old=rows.get(first)
-    weight-=32+(old.length??old.ranges.length)*12;rows.delete(first)
-   }
-   rows.set(k,row);weight+=cost;this.added++
-  }}
- }catch{return null}
-}
-async function saveBlocks(map){
- if(!map.added||map.epoch!==mapEpoch)return
- try{
-  const text=JSON.stringify([...map.rows])
-  if(text.length>4194304)return
-  mapMemory.set(map.url,text)
-  while(mapMemory.size>3)mapMemory.delete(mapMemory.keys().next().value)
-  const store=await caches.open(mapStore),bytes=enc.encode(text)
-  const hash=await fingerprint(bytes)
-  if(map.epoch!==mapEpoch)return
-  await store.put(map.url,new Response(bytes,{headers:{'X-Map-Hash':hash}}))
-  const files=await store.keys()
-  for(const item of files.slice(0,Math.max(0,files.length-16)))await store.delete(item)
-  map.disk=true
- }catch{map.disk=false}
 }
 // Group up to 32 segments by their 16-bit word bucket. Actual text is always
 // checked in the original index. No dictionary of plaintext words is stored.
@@ -320,7 +239,24 @@ async function buildOnline(f,progress,alive){
  const m=JSON.parse(dec.decode(await read(end,f.size-end))),stamp=await indexStamp(f,m)
  const total=m.Segments.length,parts=[]
  ensurePart(total>0)
+ const fastName=f.node.name+'.fast',header=fastHeader(f,m)
+ const totalSize=header.length+total*fastStride+32
+ if(totalSize>fastLimit)throw Error('Размер .fast превышает 16 МиБ')
+ let quick=files.has(fastName)?null:new Uint8Array(totalSize)
+ async function finishFast(){
+  if(files.has(fastName))return
+  let bytes
+  if(quick){
+   quick.set(header);quick.set(await digestFast(quick.subarray(0,-32)),quick.length-32);bytes=quick
+  }else{
+   const rebuilt=await makeFast(f,(i,n)=>progress(i,n,'Создание .fast'),alive)
+   bytes=rebuilt.out
+  }
+  await checkFast(f,m,bytes)
+  f.fast=await upload(fastName,bytes);f.node.hasFast=true
+ }
  if(files.has(prefix+'.meta')){
+  quick=null;await finishFast()
   await readManifest(f,m,files,stamp);return 'Уже создано'
  }
  let first=0
@@ -328,6 +264,7 @@ async function buildOnline(f,progress,alive){
   guard()
   const stem=prefix+'.'+first,dict=stem+'.dict'
   if(files.has(dict)){
+   quick=null
    const {info}=await parseDict(files.get(dict),stamp,first,files)
    parts.push({first,count:info.count,dict});first+=info.count;progress(first,total,'Проверено');continue
   }
@@ -346,6 +283,7 @@ async function buildOnline(f,progress,alive){
    for(let h=0;h<65536;h++){
     const count=head.getUint32(dir+4*h+4,true)-head.getUint32(dir+4*h,true)
     ensurePart(count>=0&&count<n);counts[h+1]+=count
+    if(quick&&count)quick[header.length+(first+tables.length)*fastStride+(h>>3)]|=1<<(h&7)
    }
    tables.push({head,n,dir,list});entries+=len;bytes+=len*2+head.byteLength
    progress(first+tables.length,total,'Чтение таблиц')
@@ -381,6 +319,7 @@ async function buildOnline(f,progress,alive){
   await upload(dict,out)
   parts.push({first,count,dict});first+=count;progress(first,total,'Сохранено')
  }
+ await finishFast()
  await upload(prefix+'.meta',enc.encode(JSON.stringify({stamp,parts})))
  f.node.onlineReady=true
  return 'Готово • частей: '+parts.length
@@ -405,56 +344,30 @@ if(!resume){
  }catch{f.fastInvalid=true;f.fastInfo=' • .fast не прошёл проверку, обычный поиск'}
 }
 const hashes=[...new Set(keys.map(hash))]
-const saved=resume||online?null:await loadBlocks(f,m)
 let skipped=0
 async function plan(base,index){
  if(online)try{const result=await online(index);accelerated++;return result}
  catch{f.fastInfo=' • Часть карты недоступна, обычный поиск для пропусков'}
  if(bits&&hashes.some(h=>!(bits[index*fastStride+(h>>3)]&(1<<(h&7))))){skipped++;return {ids:[]}}
- let table,n,dir,ids
- const ordered=saved?[...hashes].sort((a,b)=>(saved.rows.get(index*65536+a)?.length??Infinity)-(saved.rows.get(index*65536+b)?.length??Infinity)):hashes
- let positions
- for(const hashId of ordered){
-  const key=index*65536+hashId
-  let row=saved?.rows.get(key)
-  if(row){
-   saved.used++
-   saved.rows.delete(key);saved.rows.set(key,row);row=unpackRow(row)
-  }else{
-   if(!table){
-    const size=f.remote&&m.Segments.length<=64?288*1024:saved?8204:4
-    table=await read(base,Math.min(size,f.size-base))
-    n=table.getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
-    dir=base+4+n*8
-   }
-   const d=await read(dir+hashId*4,8),a=d.getUint32(0,true),b=d.getUint32(4,true)
-   if(b<a||b-a>=n)throw Error('Ошибка списка')
-   row=[]
-   if(a!==b){
-    const t=await read(dir+65537*4+a*2,(b-a)*2)
-    for(let j=0;j<t.byteLength;j+=2){
-     const id=t.getUint16(j,true)
-     if(id>=n-1)throw Error('Ошибка номера блока')
-     if(saved){
-      const start=u(table,4+id*8),end=u(table,12+id*8)
-      if(start<16||end<=start||end>base)throw Error('Ошибка адреса блока')
-      row.push(id,start,end)
-     }else row.push(id)
-    }
-   }
-   if(saved)saved.put(key,row)
+ const size=f.remote&&m.Segments.length<=64?288*1024:4
+ const table=await read(base,Math.min(size,f.size-base)),n=table.getUint32(0,true)
+ if(n<2||n>1025)throw Error('Неверный сегмент')
+ const dir=base+4+n*8
+ let ids
+ for(const h of hashes){
+  const d=await read(dir+h*4,8),a=d.getUint32(0,true),b=d.getUint32(4,true)
+  if(b<a||b-a>=n)throw Error('Ошибка списка')
+  if(a===b)return {ids:[]}
+  const t=await read(dir+65537*4+a*2,(b-a)*2),set=new Set()
+  for(let j=0;j<t.byteLength;j+=2){
+   const id=t.getUint16(j,true)
+   if(id>=n-1)throw Error('Ошибка номера блока')
+   set.add(id)
   }
-  if(!row.length)return {ids:[]}
-  const set=new Set()
-  if(saved){
-   positions=new Map()
-   for(let i=0;i<row.length;i+=3){set.add(row[i]);positions.set(row[i],i)}
-  }else for(const id of row)set.add(id)
   ids=ids?ids.filter(id=>set.has(id)):[...set]
   if(!ids.length)return {ids:[]}
-  if(saved)positions.row=row
  }
- return {ids:ids.sort((a,b)=>a-b),positions}
+ return {ids:ids.sort((a,b)=>a-b)}
 }
 // Pipeline metadata and range reads while preserving the original result order.
 const queue=new Map(),segments=resume?[resume.base]:m.Segments
@@ -530,10 +443,6 @@ if(resume)return
 }
 if(online)f.fastInfo+=' • По онлайн-карте: '+accelerated+' из '+segments.length
 if(bits)f.fastInfo=' • .fast пропустил сегментов: '+skipped+' из '+segments.length
-if(saved&&alive()){
- await saveBlocks(saved)
- f.fastInfo+=' • Карта блоков: использовано '+saved.used+', добавлено '+saved.added+(saved.disk?'':' (только в памяти)')
-}
 }
 let sources=[],iter,seq=0
 function legacyDoc(text){
@@ -641,7 +550,7 @@ async function runSearch(keys,files){
    const pct=Math.min(99,Math.floor(100*(ok+(len?(seg+(n?b/n:0))/len:0))/files.length))
    $('percent').textContent=pct+'% • Индекс '+(ok+failed+1)+' из '+files.length
    $('track').value=pct
-   $('step').textContent=title+(f.remote&&f.size>=67108864?' • Поиск и доиндексация':'')+(len?' • Сегмент '+(seg+1)+' из '+len+(n?' • Блок '+(b+1)+' из '+n:''):' • Открываю индекс')
+   $('step').textContent=title+(len?' • Сегмент '+(seg+1)+' из '+len+(n?' • Блок '+(b+1)+' из '+n:''):' • Открываю индекс')
   }
   report(0,0)
   try{
@@ -695,11 +604,8 @@ $('search').onsubmit=async e=>{e.preventDefault();touch()
  if(session&&!creatingFast&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
  reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}await runSearch(keys,selected)}
 $('q').oninput=reset
-$('wipeBlocks').onclick=async()=>{
- mapEpoch++;mapMemory.clear();reset()
- try{if(globalThis.caches)await caches.delete(mapStore);$('wipeStatus').textContent=' Карты удалены.'}
- catch{$('wipeStatus').textContent=' Не удалось очистить хранилище браузера.'}
-}
+// Retire only the legacy persistent block cache from version 2.6.
+try{globalThis.caches?.delete('glaz-boga-blocks-v1').catch(()=>{})}catch{}
 const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
 let token=0,expiry,cache=[]
 function timed(p){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),45000))]).finally(()=>clearTimeout(timer))}
@@ -928,7 +834,6 @@ async function snapshot(client){
 const isIndex=n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())
 function selection(){
  $('buildOnline').disabled=creatingFast||!chosen.size
- $('buildFast').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
  $('chosen').textContent='Выбранные индексы ('+chosen.size+')'
@@ -998,7 +903,7 @@ function renderScan(){
  }}
  for(const key of chosen)if(!ids.has(key))chosen.delete(key)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.0 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.1 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection()
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
@@ -1011,7 +916,7 @@ $('buildOnline').onclick=async()=>{
  if(!session||creatingFast||scanning||!selected.length)return
  const gen=token,alive=()=>gen===token&&!!session&&!pauseBuild
  creatingFast=buildingOnline=true;pauseBuild=false
- $('refresh').disabled=$('buildOnline').disabled=$('buildFast').disabled=true
+ $('refresh').disabled=$('buildOnline').disabled=true
  $('pauseOnline').hidden=false;$('pauseOnline').textContent='Пауза'
  const log=$('fastLog');log.replaceChildren()
  try{
@@ -1030,62 +935,12 @@ $('buildOnline').onclick=async()=>{
   if(gen===token){
    creatingFast=buildingOnline=false
    $('pauseOnline').hidden=true;$('refresh').disabled=false
-   $('buildFast').disabled=$('buildOnline').disabled=!chosen.size
+   $('buildOnline').disabled=!chosen.size
   }
  }
 }
 
 function getFastName(n){return n.name+'.fast'}
-function offerFast(element,name,out,reason){
- element.textContent=reason+' '
- const b=document.createElement('button');b.textContent='Скачать '+name
- b.onclick=()=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out]));a.download=name;a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- }
- element.append(b)
-}
-$('buildFast').onclick=async()=>{
- touch()
- const files=sources.filter(f=>f.on)
- if(!session||scanning||creatingFast||!files.length)return
- const generation=token,alive=()=>!!session&&token===generation
- creatingFast=true;$('buildOnline').disabled=true;$('buildFast').disabled=true;$('refresh').disabled=true
- const log=$('fastLog');log.replaceChildren()
- try{
-  for(const f of files){
-   if(!alive())return
-   const line=document.createElement('div'),name=getFastName(f.node),parent=f.node.parent
-   log.append(line);line.textContent='Проверяю '+name
-   try{
-    if(f.fast&&!f.fastInvalid){line.textContent=name+' уже есть. Проверка при поиске.';continue}
-    const {out,m}=await makeFast(f,(i,n)=>line.textContent=name+' • '+Math.floor(100*i/n)+'%',alive)
-    if(!alive())return
-    await checkFast(f,m,out)
-    if(!alive())return
-    if(f.fast||parent.children.some(n=>n.name===name)){
-     offerFast(line,name,out,'Файл уже существует. Для замены загрузите новую версию вручную.');continue
-    }
-    let root=parent;while(root.parent)root=root.parent
-    if(root!==catalogue.roots[0]&&(!root.writableShare||!parent.storage.shareKeys[root.nodeId])){
-     offerFast(line,name,out,'Нет подтверждённого права записи. Положите файл рядом с .midx.');continue
-    }
-    line.textContent='Сохраняю '+name
-    try{
-     const file=await timed(parent.upload({name,size:out.length},out).complete)
-     if(!alive())return
-     if(!file||file.size!==out.length)throw Error()
-     f.fast=file;f.node.hasFast=true;f.fastInvalid=false
-     if(!parent.children.includes(file))parent.children.push(file)
-     line.textContent='✓ '+name+' • '+sizeOf(file)
-     browse(cursor)
-    }catch{if(alive())offerFast(line,name,out,'Запись в MEGA не подтверждена. Проверьте папку перед ручной загрузкой.')}
-   }catch(e){if(alive())line.textContent=name+' • '+e.message}
-  }
- }finally{
-  if(alive()){creatingFast=false;$('buildOnline').disabled=$('buildFast').disabled=!chosen.size;$('refresh').disabled=false}
- }
-}
 async function rescan(){
  if(creatingFast)return
  if(!session||scanning)return
