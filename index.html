@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-LXZahDs/31SYaQ8WC9UozOVq6T4eONeu1aVK4MQS6QU='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-WyuZbrowmdlCxxUZycSUxQLrjm7XnPIRL6CE5z78AJU='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -70,7 +70,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
 </aside>
-<form id=search><input type=search id=q required placeholder="Слово или номер" aria-label="Запрос"><button id=go>Найти</button></form>
+<form id=search><input type=search id=q placeholder="Слово или номер" aria-label="Запрос"><button id=go>Найти</button></form>
 <div id=statusBox><div id=meter hidden><b id=percent></b><progress id=track max=100 value=0 aria-label="Выполнение поиска"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>По каждому индексу</summary><div id=logbook></div></details></div><div id=info role=status>Все слова запроса должны быть в одной строке.</div></div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
 <script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
 const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder()
@@ -337,7 +337,8 @@ if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс Mi
 let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
 if(!Array.isArray(m.Segments))throw Error('Нет списка сегментов')
 let bits=null,online=null,accelerated=0
-if(!resume){
+if(!resume&&!keys.length)f.fastInfo=""
+if(!resume&&keys.length){
  f.fastInfo='';f.fastInvalid=false
  if(f.onlineFiles?.has(onlinePrefix(f)+'.meta'))try{
   online=await onlineLookup(f,m,[...new Set(keys.map(hash))],alive)
@@ -351,6 +352,11 @@ if(!resume){
 const hashes=[...new Set(keys.map(hash))]
 let skipped=0
 async function plan(base,index){
+ if(!keys.length){
+  const n=(await read(base,4)).getUint32(0,true)
+  if(n<2||n>1025)throw Error('Неверный сегмент')
+  return {ids:Array.from({length:n-1},(_,i)=>i)}
+ }
  if(online)try{const result=await online(index);accelerated++;return result}
  catch{f.fastInfo=' • Часть карты недоступна, обычный поиск для пропусков'}
  if(bits&&hashes.some(h=>!(bits[index*fastStride+(h>>3)]&(1<<(h&7))))){skipped++;return {ids:[]}}
@@ -439,8 +445,9 @@ for(let line of decodeIndexBlock(await new Blob(parts).arrayBuffer()).split('\n'
 if(performance.now()-checkpoint>45){await new Promise(r=>setTimeout(r,0));if(!alive())return;checkpoint=performance.now()}
 let i=line.indexOf('\t');if(i<0)continue
 let row=excel(line.slice(i+1),f)
-const lower=row.toLowerCase();if(!keys.every(k=>lower.includes(k)))continue
-const w=lower.match(/[\p{L}\p{N}\p{M}]+/gu)||[];if(keys.every(k=>w.includes(k))){hits++;yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid,{base,id,hits}]}
+if(keys.length){const lower=row.toLowerCase();if(!keys.every(k=>lower.includes(k)))continue
+const w=lower.match(/[\p{L}\p{N}\p{M}]+/gu)||[];if(!keys.every(k=>w.includes(k)))continue}
+{hits++;yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid,{base,id,hits}]}
 }
 if(resume)return
 }
@@ -540,7 +547,7 @@ function totals(job){
  $('more').hidden=job.shown>=job.total
 }
 async function runSearch(keys,files){
- const began=performance.now();const job=active={keys,total:0,shown:0,parts:[],next:0}
+ const began=performance.now();const job=active={keys,pageSize:keys.length?25:100,total:0,shown:0,parts:[],next:0}
  const alive=()=>job===active
  $('go').disabled=true;$('meter').hidden=false;$('meter').className='';$('records').open=false;$('strip').hidden=false
  let ok=0,failed=0
@@ -564,8 +571,8 @@ async function runSearch(keys,files){
     const ref=value[4]
     if(ref.hits===1)job.parts.push({f,base:ref.base,id:ref.id,hits:0,used:0})
     const part=job.parts.at(-1);part.hits++;job.total++
-    if(job.shown<25){draw(value);part.used++;job.shown++;sync()}
-    if(job.total<=25||job.total%500===0)totals(job)
+    if(job.shown<job.pageSize){draw(value);part.used++;job.shown++;sync()}
+    if(job.total<=job.pageSize||job.total%500===0)totals(job)
    }
    if(!alive())return
    ok++;line.textContent='✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)+(f.fastInfo||'')
@@ -585,7 +592,7 @@ $('more').onclick=async()=>{
  const job=active;if(!job)return
  $('more').disabled=true
  try{
-  const end=Math.min(job.total,job.shown+25)
+  const end=Math.min(job.total,job.shown+job.pageSize)
   while(job.shown<end){
    const p=job.parts[job.next]
    if(!p)throw Error()
@@ -607,7 +614,10 @@ $('more').onclick=async()=>{
 $('search').onsubmit=async e=>{e.preventDefault();touch()
  if(scanning){$('info').textContent='Дождитесь обновления списка MEGA.';return}
  if(session&&!creatingFast&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
- reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}await runSearch(keys,selected)}
+ reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length&&selected.length===1&&!$('q').value.trim()){
+  await runSearch([],selected);return
+ }
+ if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':!$('q').value.trim()?'Для просмотра всей базы оставьте один индекс или введите запрос.':'Введите слово или номер';return}await runSearch(keys,selected)}
 $('q').oninput=reset
 // Retire only the legacy persistent block cache from version 2.6.
 try{globalThis.caches?.delete('glaz-boga-blocks-v1').catch(()=>{})}catch{}
@@ -866,6 +876,7 @@ function selection(change=true){
 
  $('buildOnline').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
+ $('q').placeholder=chosen.size===1?'Пусто — все строки':'Слово или номер'
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
  $('chosen').textContent='Все индексы MEGA ('+sources.length+')'
  $('toggle').disabled=chosen.size===sources.length
@@ -935,7 +946,7 @@ function renderScan(){
  sources.sort((a,b)=>a.name.localeCompare(b.name,"ru",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.4 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.5 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
