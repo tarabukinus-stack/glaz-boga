@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-s07pBlczVTCWKcgKSwbtCb7wDiGPs+J4sZK2p0OkO0k='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-LXZahDs/31SYaQ8WC9UozOVq6T4eONeu1aVK4MQS6QU='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -15,7 +15,7 @@ section{margin:0 0 16px}h1,#search,#out,#info,#more{grid-column:2;margin:0}h1{fo
 article label{padding:0;border:0;cursor:pointer}article:has(input:checked){background:#f2fffa;border-color:#00796e}article p{white-space:pre-wrap}article small{display:block;margin:4px 0 0 32px}
 @media(min-width:960px){body{grid-template-rows:auto auto auto auto auto auto 1fr}aside{grid-row:2/8}}
 #scope,#doclist,#list{font-size:14px}summary{cursor:pointer;padding:12px 0;font-weight:600}#refresh{width:100%;margin-top:10px}#doclist,#list{max-height:300px;overflow:auto}#summary{font-size:15px}#toggle{font-size:14px;padding:8px}
-#crumbs,#localActions{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#crumbs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
 #explorer button,#entries label{font-size:14px;padding:10px;overflow-wrap:anywhere;text-align:left;white-space:normal}
 #entries{max-height:42vh;overflow:auto;border-block:1px solid #dee8ec}
 #entries>*{display:flex;gap:9px;width:100%;align-items:center;background:white;border:0;border-bottom:1px solid #eef1f4;color:#263e55;margin:0;border-radius:0;box-sizing:border-box}
@@ -57,7 +57,6 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <small id=account style="overflow-wrap:anywhere"></small><div id=pinned hidden><b id=chosen>Все индексы MEGA</b><small id=summary></small><div class=choices><button id=toggle>Выбрать все</button><button id=clearChosen>Снять все</button></div><div id=list></div><small id=rememberStatus role=status></small></div><div id=explorer hidden>
 <nav id=crumbs aria-label="Путь MEGA"></nav>
 <div id=entries></div><button id=nextFiles hidden>Ещё 100</button>
-<div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
 </div>
 <button id=refresh>Обновить список</button>
 <section style="padding:12px;margin:12px 0;background:#eff8f6"><b>Онлайн-индексация MEGA</b>
@@ -513,7 +512,7 @@ $('pdf').onclick=()=>report('pdf')
 $('word').onclick=()=>report('word')
 
 let active=null
-function reset(){seq++;active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('more').disabled=false;$('out').replaceChildren();sync();$('more').hidden=true;$('go').disabled=false;$('info').textContent='Индексов для поиска: '+sources.filter(x=>x.on).length}
+function reset(){seq++;active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('more').disabled=false;$('out').replaceChildren();sync();$('more').hidden=true;$('go').disabled=false;$('info').textContent=''}
 function excel(row,f){
  if(!f.dates)return row
  return row.replace(/^(\d{5}(?:\.\d+)?)(?= \||$)/,raw=>{
@@ -903,17 +902,13 @@ function browse(id=null){
  if(path.length>1)link(nav,'↑ Назад',path[path.length-2]?.nodeId||'@shared')
  link(nav,'MEGA',null)
  for(const n of path)link(nav,'› '+(n===root?'Мои файлы':n?n.name||'Без имени':'Входящие'),n?.nodeId||'@shared')
- $('nextFiles').hidden=true;$('localActions').hidden=true
+ $('nextFiles').hidden=true
  if(id===null){
   link(box,'📁 Мои файлы',root.nodeId)
   link(box,'📁 Входящие общие папки ('+shared.length+')','@shared')
   return
  }
  const rows=[...(dir?dir.children:shared)].sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','ru',{numeric:true}))
- const files=rows.filter(isIndex)
- $('localActions').hidden=!files.length
- function mark(v){touch();if(!session||cursor!==id)return;for(const f of files)if(v)chosen.add(f.nodeId);else chosen.delete(f.nodeId);selection()}
- $('markDir').onclick=()=>mark(true);$('unmarkDir').onclick=()=>mark(false)
  if(!rows.length)box.textContent='Папка пуста'
  let at=0
  function page(){
@@ -940,9 +935,9 @@ function renderScan(){
  sources.sort((a,b)=>a.name.localeCompare(b.name,"ru",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.3 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 3.4 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection(false)
- notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
+ notice.textContent=sources.length?'':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
 let creatingFast=false
 let buildingOnline=false,pauseBuild=false
