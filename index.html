@@ -1,4 +1,4 @@
-<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-feeGozIvZOMMf17gw7cHhu+uAFECPeoE50TpHyy3PNE='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-NGZ8oZaXAp3uSQa+yRBNBuLkyN0pkT9zSd40ES37lno='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f1f6fd;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#00376f;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e4efff;color:#004893;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#0057b8;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#0057b8;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#pagerEnd{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#0057b8;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -74,14 +74,7 @@ header span{background:#ffdd00;color:#073868}header small{color:white}h1{color:#
 <div id=entries></div><button id=nextFiles hidden>Ще 100</button>
 </div>
 <button id=refresh>Оновити список</button><div id=catalog hidden><small id=health></small></div></details>
-<details id=indexPanel class=panel><summary>Індексація</summary>
-<section style="padding:12px;margin:12px 0;background:#eff6ff"><b>Онлайн-індексація MEGA</b>
-<small style="display:block">Для вибраних .midx. Зчитує службові таблиці й створює .fast, .dict, .post і .meta у тих самих папках. Потрібні вільне місце, інтернет і право запису. Залиште вкладку відкритою.</small>
-<button id=buildOnline disabled style="background:#0057b8;color:white;width:100%;margin-top:8px">Створити / продовжити</button>
-<button id=pauseOnline hidden>Пауза</button></section>
-<small>Після пошуку карти .qidx зберігаються поруч з індексами в MEGA. У спільних папках їх бачать усі учасники.</small><div id=fastLog role=status style="font-size:14px;overflow-wrap:anywhere"></div>
-
-</details></div>
+<small id=autoStatus role=status></small></div>
 <small id=notice role=status>Після входу застосунок знайде індекси в усіх доступних папках MEGA.</small></section>
 </aside>
 <form id=search><textarea id=q rows=4 placeholder="Слово або номер" aria-label="Пошукові запити" aria-describedby=hint></textarea><button id=go>Знайти</button></form>
@@ -189,7 +182,7 @@ async function readManifest(f,m,files,stamp){
 async function onlineLookup(f,m,hashes,alive){
  const files=f.onlineFiles,stamp=await indexStamp(f,m)
  const parts=await readManifest(f,m,files,stamp)
- let current,job
+ const upcoming=new Map()
  async function load(part){
   ensurePart(alive())
   const {info,post,view,dir}=await parseDict(files.get(part.dict),stamp,part.first,files)
@@ -232,8 +225,14 @@ async function onlineLookup(f,m,hashes,alive){
  }
  return async index=>{
   const p=parts.find(p=>index>=p.first&&index<p.first+p.count)
-  if(current!==p){current=p;job=load(p)}
-  return (await job)[index-p.first]
+  const k=parts.indexOf(p)
+  for(const old of upcoming.keys())if(old<k)upcoming.delete(old)
+  for(let j=k;j<Math.min(parts.length,k+3);j++){
+   if(!upcoming.has(j))upcoming.set(j,load(parts[j]).then(groups=>({groups}),error=>({error})))
+  }
+  const result=await upcoming.get(k)
+  if(result.error)throw result.error
+  return result.groups[index-p.first]
  }
 }
 async function buildOnline(f,progress,alive){
@@ -242,6 +241,7 @@ async function buildOnline(f,progress,alive){
  if(root!==catalogue.roots[0]&&(!root.writableShare||!parent.storage.shareKeys[root.nodeId]))throw Error('Потрібне право запису в спільній папці MEGA.')
  function guard(){if(!alive())throw Error('Пауза. Готові частини збережено.')}
  async function read(pos,len){
+  while(alive()&&$('go').disabled)await new Promise(r=>setTimeout(r,400))
   guard();ensurePart(Number.isSafeInteger(pos)&&pos>=0&&len>0&&len<=16777216&&pos+len<=f.size)
   const b=await f.slice(pos,pos+len).arrayBuffer();ensurePart(b.byteLength===len);return new DataView(b)
  }
@@ -404,7 +404,7 @@ async function plan(base,index){
 }
 // Pipeline metadata and range reads while preserving the original result order.
 const queue=new Map(),segments=resume?[resume.base]:m.Segments
-const depth=f.remote?5:1
+const depth=f.remote?8:1
 const safe=p=>p.then(value=>({value}),error=>({error}))
 async function prepare(index){
  const base=segments[index],{ids,positions}=resume?{ids:[resume.id]}:await plan(base,index)
@@ -449,7 +449,7 @@ for(let segment=0;segment<segments.length;segment++){
  if(!runs)continue
  for(let i=0;i<runs.length;i++){
   if(!alive())return
-  launch(i+1);launch(i+2)
+  for(let ahead=1;ahead<=(f.remote?4:2);ahead++)launch(i+ahead)
   const run=runs[i],loaded=await run.task;run.task=null
   if(loaded.error)throw loaded.error
   const batch=loaded.value
@@ -809,15 +809,20 @@ async function useQuery(job,f,q,start,alive){
  const data=await readQuery(f,q)
  if(!data||!alive())return false
  const rows=[],limit=Math.min(data.total,Math.max(0,pageSize-start))
- for(const p of data.parts){
-  if(rows.length>=limit)break
-  let count=0
-  for await(const value of find(f,job.keys,()=>{},alive,p)){
-   if(!alive())return false
-   rows.push(value);count++
-   if(rows.length===limit)break
-  }
-  ensurePart(count===Math.min(p.hits,limit-p.start))
+ for(let i=0;i<data.parts.length&&rows.length<limit;i+=5){
+  const batch=data.parts.slice(i,i+5).filter(p=>p.start<limit)
+  const chunks=await Promise.all(batch.map(async p=>{
+   const chunk=[],need=Math.min(p.hits,limit-p.start)
+   for await(const value of find(f,job.keys,()=>{},alive,p)){
+    if(!alive())return []
+    chunk.push(value)
+    if(chunk.length===need)break
+   }
+   ensurePart(chunk.length===need)
+   return chunk
+  }))
+  if(!alive())return false
+  for(const chunk of chunks)rows.push(...chunk)
  }
  ensurePart(rows.length===limit)
  if(!alive())return false
@@ -943,7 +948,7 @@ const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
 let token=0,expiry,cache=[]
 function timed(p){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),45000))]).finally(()=>clearTimeout(timer))}
 // Reuse a short-lived MEGA download location only within this file and session.
-const tickets=new WeakMap(),waiting=[]
+const pendingReads=new WeakMap(),tickets=new WeakMap(),waiting=[]
 let inFlight=0
 async function limitedRead(fn){
  if(inFlight>=6)await new Promise(resolve=>waiting.push(resolve))
@@ -978,6 +983,16 @@ function remote(node,name,id){
  const small=node.size<=4*1024*1024&&(!name.endsWith(".post")||node.size<=pageBytes)
  const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+(node.size>=268435456?12288:32768)))
  try{
+ let pending=pendingReads.get(node)
+ if(!pending)pendingReads.set(node,pending=new Set())
+ const existing=[...pending].find(r=>r.id===id&&r.start<=a&&r.end>=b)
+ if(existing){
+  const bytes=await existing.task
+  if(id!==token)throw Error()
+  return bytes.slice(a-existing.start,b-existing.start)
+ }
+ const request={id,start,end}
+ request.task=(async()=>{
  const data=await limitedRead(async()=>{
   for(let trial=0;trial<2;trial++){
    if(id!==token)throw Error()
@@ -995,12 +1010,16 @@ function remote(node,name,id){
   let total=0
   for(let i=0;i<cache.length;i++)if((total+=cache[i].bytes.byteLength)>33554432||i>=512){cache.length=i;break}
  }
- return bytes.slice(a-start,b-start)
+ return bytes
+ })()
+ pending.add(request)
+ try{const result=await request.task;return result.slice(a-start,b-start)}
+ finally{pending.delete(request)}
  }catch{throw Error('MEGA не надала фрагмент. Перевірте мережу, ліміт передавання й доступ до папки.')}
  }})}
 }
 let session=null,folders=[],deadline=0
-function clearCloud(){$('folderPanel').open=false;$('indexPanel').open=false;lastScan=0;buildingOnline=false;$('pauseOnline').hidden=true;creatingFast=false;$('fastLog').replaceChildren();
+function clearCloud(){$('folderPanel').open=false;lastScan=0;clearTimeout(autoTimer);creatingFast=false;$('autoStatus').textContent='';
  token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;picked.clear()
  cursor=null;chosen.clear();remembered.clear();selectionOwner=null;$('pinned').hidden=true;$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
  for(let id of ['account','summary','health','crumbs','entries','list'])$(id).replaceChildren()
@@ -1190,9 +1209,9 @@ function selection(change=true){
  const missing=remembered.size-chosen.size
  $('pinned').hidden=false
  $('clearChosen').hidden=!remembered.size
- $('rememberStatus').textContent=(saveFailed?'Браузер не зберіг вибір.': 'Браузер запам’ятовує вибір.')+(missing?' Недоступно: '+missing+'. Не включено до пошуку.':'')
+ $('rememberStatus').textContent=(saveFailed?'Браузер не зберіг вибір.': 'Вибір збережено. Карти автоматично записуються в MEGA й доступні учасникам спільної папки.')+(missing?' Недоступно: '+missing+'. Не включено до пошуку.':'')
 
- $('buildOnline').disabled=creatingFast||!chosen.size
+ scheduleMaps()
  for(const f of sources)f.on=chosen.has(f.uid)
  $('q').placeholder=chosen.size===1?'Порожнє поле — усі рядки':'Слово або номер'
  $('summary').textContent='Вибрано індексів: '+chosen.size+' з '+sources.length
@@ -1264,39 +1283,34 @@ function renderScan(){
  sources.sort((a,b)=>a.name.localeCompare(b.name,"uk",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Провідник 4.1 • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
+ $('health').textContent='Провідник 4.2 • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'':'В отриманому списку немає .midx. Перевірте вхідні папки.'
 }
 let creatingFast=false
-let buildingOnline=false,pauseBuild=false
-$('pauseOnline').onclick=()=>{pauseBuild=true;$('pauseOnline').textContent='Зупиняю…'}
-$('buildOnline').onclick=async()=>{
- touch()
- const selected=sources.filter(f=>f.on)
- if(!session||creatingFast||scanning||!selected.length)return
- const gen=token,alive=()=>gen===token&&!!session&&!pauseBuild
- creatingFast=buildingOnline=true;pauseBuild=false
- $('refresh').disabled=$('buildOnline').disabled=true
- $('pauseOnline').hidden=false;$('pauseOnline').textContent='Пауза'
- const log=$('fastLog');log.replaceChildren()
+let autoTimer
+function scheduleMaps(){
+ clearTimeout(autoTimer)
+ autoTimer=setTimeout(prepareMaps,1500)
+}
+async function prepareMaps(){
+ if(!session||creatingFast)return
+ if(scanning||$('go').disabled){scheduleMaps();return}
+ const gen=token,status=$('autoStatus')
+ const next=()=>sources.find(f=>f.on&&!f.mapFailed&&(!f.node.onlineReady||!f.fast))
+ creatingFast=true
  try{
-  for(const f of selected){
-   if(!alive())break
-   const line=document.createElement('p');log.append(line)
-   const status=(done,n,msg)=>{line.textContent=f.node.name+' • '+msg+' • '+Math.min(99,Math.floor(done*100/n))+'% ('+done+'/'+n+')'}
-   line.textContent=f.node.name+' • Перевірка'
+  for(let f;gen===token&&session&&(f=next());){
+   const alive=()=>gen===token&&!!session&&f.on
    try{
-    const result=await buildOnline(f,status,alive)
-    line.textContent=f.node.name+' • '+result+' • 100%'
-    if(gen===token)browse(cursor)
-   }catch(e){line.textContent=f.node.name+' • '+(pauseBuild?'Пауза. Натисніть «Створити / продовжити» для відновлення.':e.message+' Оновіть список і повторіть.')}
+    await buildOnline(f,(i,n)=>{if(alive())status.textContent='Підготовка карти MEGA • '+Math.floor(100*i/n)+'%'},alive)
+    if(alive()){f.node.onlineReady=true;browse(cursor)}
+   }catch{if(alive())f.mapFailed=true}
   }
  }finally{
   if(gen===token){
-   creatingFast=buildingOnline=false
-   $('pauseOnline').hidden=true;$('refresh').disabled=false
-   $('buildOnline').disabled=!chosen.size
+   creatingFast=false
+   status.textContent=sources.some(f=>f.on&&f.mapFailed)?'Не всі карти створено. Пошук доступний. Для повторної спроби оновіть список MEGA.':''
   }
  }
 }
@@ -1355,7 +1369,7 @@ cloud.onsubmit=async e=>{
  }
  if(id!==token){client.close().catch(()=>{});return}
  }
- $('folderPanel').open=false;$('indexPanel').open=false;session=client;delete client.options.secondFactorCode
+ $('folderPanel').open=false;session=client;delete client.options.secondFactorCode
  cloud.reset();cloud.hidden=true;$('off').hidden=false;$('picker').hidden=false
  $('mode').textContent='MEGA';touch();await rescan()
  }catch(err){
