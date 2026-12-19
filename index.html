@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-etZ644DIBJgaPYFXnlak4cvbytdzYaCvPWgutDguzBw='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-VuMdBBmQRN8XcLx/w/3gt/7xVZvW+9WOCw3BxvGA3So='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -35,6 +35,10 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 #logbook{font-size:14px;overflow-wrap:anywhere;max-height:185px;overflow:auto}
 #logbook div{padding:5px 0;border-top:1px solid #eee}
 @media(min-width:960px){#statusBox{grid-column:2;min-width:0}}
+#pinned{padding:12px;margin:12px 0;border:1px solid #bcdfd9;background:#f1faf8;border-radius:12px}
+#pinned b{color:#006459;font-size:15px}#list label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:9px 0}
+#list span{min-width:0;font-weight:600}#list small{display:block;font-weight:400;margin-top:2px;font-size:12px}
+#clearChosen{font-size:13px;padding:6px 9px;margin-top:8px}#rememberStatus{display:block;margin-top:6px}
 </style>
 <header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
 <h1>Поиск по документам</h1>
@@ -50,7 +54,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <button id=connect>Подключить аккаунт</button>
 </form>
 <small id=saveResult role=status></small><div id=picker hidden>
-<small id=account style="overflow-wrap:anywhere"></small><div id=explorer hidden>
+<small id=account style="overflow-wrap:anywhere"></small><div id=pinned hidden><b id=chosen>Выбранные индексы</b><div id=list></div><small id=rememberStatus role=status></small><button id=clearChosen>Снять все отметки</button></div><div id=explorer hidden>
 <nav id=crumbs aria-label="Путь MEGA"></nav>
 <div id=entries></div><button id=nextFiles hidden>Ещё 100</button>
 <div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
@@ -63,7 +67,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <div id=fastLog role=status style="font-size:14px;overflow-wrap:anywhere"></div>
 
 <div id=catalog hidden><p><b id=summary></b></p>
-<details><summary id=chosen>Выбранные индексы</summary><div id=list></div></details>
+
 <button id=toggle>Выбрать все / снять выбор</button><p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
 </aside><div id=statusBox><div id=meter hidden><b id=percent></b><progress id=track max=100 value=0 aria-label="Выполнение поиска"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>По каждому индексу</summary><div id=logbook></div></details></div><div id=info role=status>Все слова запроса должны быть в одной строке.</div></div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
@@ -669,7 +673,7 @@ function remote(node,name,id){
 let session=null,folders=[],deadline=0
 function clearCloud(){lastScan=0;buildingOnline=false;$('pauseOnline').hidden=true;creatingFast=false;$('fastLog').replaceChildren();
  token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;picked.clear()
- cursor=null;chosen.clear();$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
+ cursor=null;chosen.clear();remembered.clear();selectionOwner=null;$('pinned').hidden=true;$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
  for(let id of ['account','summary','health','crumbs','entries','list'])$(id).replaceChildren()
  $('nextFiles').onclick=null;reset()
 }
@@ -832,7 +836,33 @@ async function snapshot(client){
  return {changes,counts,total:roots.reduce((sum,r)=>sum+counts.get(r),0),shared,folders:result,roots,paths:new Map(result.map(x=>[x.node,x.path])),incoming:incoming.size}
 }
 const isIndex=n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())
-function selection(){
+let selectionOwner=null,remembered=new Set(),saveFailed=false
+function restoreChosen(ids){
+ const owner=session?.user||null
+ if(owner!==selectionOwner){
+  selectionOwner=owner;remembered.clear();chosen.clear();saveFailed=false
+  if(owner)try{
+   const saved=JSON.parse(localStorage.getItem('glaz-boga.selection.v1.'+owner)||'[]')
+   if(Array.isArray(saved))remembered=new Set(saved.filter(id=>typeof id==='string'))
+  }catch{saveFailed=true}
+ }
+ chosen=new Set([...remembered].filter(id=>ids.has(id)))
+}
+function selection(change=true){
+ if(change){
+  for(const f of sources)if(chosen.has(f.uid))remembered.add(f.uid);else remembered.delete(f.uid)
+  if(selectionOwner)try{
+   const k='glaz-boga.selection.v1.'+selectionOwner
+   if(remembered.size)localStorage.setItem(k,JSON.stringify([...remembered]))
+   else localStorage.removeItem(k)
+   saveFailed=false
+  }catch{saveFailed=true}
+ }
+ const missing=remembered.size-chosen.size
+ $('pinned').hidden=!remembered.size&&!saveFailed
+ $('clearChosen').hidden=!remembered.size
+ $('rememberStatus').textContent=(saveFailed?'Браузер не сохранил выбор.': 'Выбор сохранён в этом браузере.')+(missing?' Недоступно: '+missing+'. В поиск не включены.':'')
+
  $('buildOnline').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
@@ -847,7 +877,8 @@ function checkRow(n,name,full=false){
  const l=document.createElement('label'),c=document.createElement('input'),span=document.createElement('span')
  c.type='checkbox';c.value=n.nodeId;c.checked=chosen.has(n.nodeId)
  c.onchange=()=>{touch();if(!session)return;if(c.checked)chosen.add(n.nodeId);else chosen.delete(n.nodeId);selection()}
- span.textContent=name
+ span.textContent=full?n.name:name
+ if(full){const path=document.createElement('small');path.textContent=name.slice(0,-n.name.length).replace(/ \/ $/,'');span.append(path)}
  if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n)+(n.onlineReady?' • Онлайн-карта':n.hasFast?' • .fast':'');span.append(meta)}
  l.append(c,span);return l
 }
@@ -901,10 +932,10 @@ function renderScan(){
   const f=remote(n,path+' / '+n.name,token)
   f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.onlineFiles=sidecars;n.onlineReady=sidecars.has(onlinePrefix(f)+'.meta');f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
  }}
- for(const key of chosen)if(!ids.has(key))chosen.delete(key)
+ restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 3.1 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
- browse(cursor);selection()
+ $('health').textContent='Проводник 3.2 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ browse(cursor);selection(false)
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
 let creatingFast=false
@@ -957,6 +988,7 @@ async function rescan(){
  finally{if(client===session){scanning=false;$('refresh').disabled=false}}
 }
 $('refresh').onclick=rescan
+$('clearChosen').onclick=()=>{touch();if(!session)return;chosen.clear();remembered.clear();selection()}
 $('toggle').onclick=()=>{
  touch();if(!session)return
  if(chosen.size===sources.length)chosen.clear();else for(const f of sources)chosen.add(f.uid)
