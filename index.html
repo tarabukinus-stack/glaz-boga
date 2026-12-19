@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-nd6b3TKyT1OdGOvIOlqNgmJ4cFJYXnO7wMBIyZftef0='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-YH+1DEIrbMEFRQpHZL0Iz0Zvk9CMnRcxQtX8llSYm1E='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -15,6 +15,15 @@ section{margin:0 0 16px}h1,#search,#out,#info,#more{grid-column:2;margin:0}h1{fo
 article label{padding:0;border:0;cursor:pointer}article:has(input:checked){background:#f2fffa;border-color:#00796e}article p{white-space:pre-wrap}article small{display:block;margin:4px 0 0 32px}
 @media(min-width:960px){body{grid-template-rows:auto auto auto auto auto auto 1fr}aside{grid-row:2/8}}
 #scope,#doclist,#list{font-size:14px}summary{cursor:pointer;padding:12px 0;font-weight:600}#refresh{width:100%;margin-top:10px}#doclist,#list{max-height:300px;overflow:auto}#summary{font-size:15px}#toggle{font-size:14px;padding:8px}
+#crumbs,#localActions{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#explorer button,#entries label{font-size:14px;padding:10px;overflow-wrap:anywhere;text-align:left;white-space:normal}
+#entries{max-height:42vh;overflow:auto;border-block:1px solid #dee8ec}
+#entries>*{display:flex;gap:9px;width:100%;align-items:center;background:white;border:0;border-bottom:1px solid #eef1f4;color:#263e55;margin:0;border-radius:0;box-sizing:border-box}
+#entries button:hover,#entries label:hover{background:#eff8f7}
+#entries span{flex:1;min-width:0}#entries small{font-size:12px;display:block;font-weight:400}
+#entries .doc{padding:11px;font-size:14px;overflow-wrap:anywhere}
+#entries input,#list input{flex:none;width:18px;height:18px}#entries label:has(:checked){background:#e7f7f1}#list label{overflow-wrap:anywhere}
+#picker #summary{color:#00695d}#explorer #crumbs button{padding:7px}
 </style>
 <header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
 <h1>Поиск по документам</h1>
@@ -30,13 +39,15 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <button id=connect>Подключить аккаунт</button>
 </form>
 <small id=saveResult role=status></small><div id=picker hidden>
-<small id=account style="overflow-wrap:anywhere"></small><select id=folder aria-label="Папка MEGA"></select>
-<label><input id=addfolder type=checkbox disabled>Добавить следующую папку к выбранным</label>
-<button id=everywhere hidden style="background:#00796e;color:white;width:100%">Показать все индексы MEGA</button>
+<small id=account style="overflow-wrap:anywhere"></small><div id=explorer hidden>
+<nav id=crumbs aria-label="Путь MEGA"></nav>
+<div id=entries></div><button id=nextFiles hidden>Ещё 100</button>
+<div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
+</div>
 <button id=refresh>Сканировать заново</button>
-<div id=catalog hidden><p id=scope></p><b id=summary></b><p><small id=health></small></p>
-<details id=docs><summary id=docsum></summary><div id=doclist></div><button id=nextdocs>Ещё документы</button></details>
-<details open><summary>Индексы MEGA</summary><button id=toggle>Выбрать все / снять выбор</button><div id=list></div></details></div></div>
+<div id=catalog hidden><p><b id=summary></b></p>
+<details><summary id=chosen>Выбранные индексы</summary><div id=list></div></details>
+<button id=toggle>Выбрать все / снять выбор</button><p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
 </aside><div id=info role=status>Все слова запроса должны быть в одной строке.</div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
 <script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
@@ -189,20 +200,20 @@ function remote(node,name,id){
 }
 let session=null,folders=[],deadline=0
 function clearCloud(){lastScan=0;
- token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;scope.clear();muted.clear();picked.clear()
- $('addfolder').checked=false;$('addfolder').disabled=true;$('catalog').hidden=true;$('refresh').disabled=false
- for(let id of ['account','scope','summary','health','docsum','doclist','list'])$(id).replaceChildren()
- $('nextdocs').onclick=null;reset()
+ token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;picked.clear()
+ cursor=null;chosen.clear();$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
+ for(let id of ['account','summary','health','crumbs','entries','list'])$(id).replaceChildren()
+ $('nextFiles').onclick=null;reset()
 }
 function forget(){ $('q').value='';
  clearCloud();clearTimeout(expiry);deadline=0
- let old=session;session=null;folders=[];$('folder').replaceChildren()
+ let old=session;session=null;folders=[]
  cloud.reset();cloud.hidden=false;$('picker').hidden=true;$('off').hidden=true
  $('mode').textContent='На устройстве';connect.disabled=false;notice.textContent='Сеанс на устройстве завершён.'
  if(old?.sid){let generation=token;Promise.resolve().then(()=>old.close()).catch(()=>{if(token===generation)notice.textContent='Локальный выход выполнен. Проверьте активные сеансы в MEGA.'})}
 }
 function touch(){if(!session)return;if(deadline&&Date.now()>=deadline){forget();return}deadline=Date.now()+1800000;clearTimeout(expiry);expiry=setTimeout(forget,1800000)}
-let lastScan=0,catalogue=null,scope=new Set(),muted=new Set(),scanning=false
+let lastScan=0,catalogue=null,cursor=null,chosen=new Set(),scanning=false
 // Read-only interoperability with the MEGA account's authenticated key repository.
 // Only the current user's incoming shares participate. No keys are persisted.
 async function incomingNames(client,tree,raw,incoming){
@@ -315,7 +326,7 @@ async function snapshot(client){
    if(err)return cb(err)
    currentTree(client.api,data).then(result=>{
     changes=result.changes;cb(null,result)
-   },()=>cb(Error('sync'))).catch(cb)
+   },()=>cb(null,data)).catch(cb)
   })
  }
  // Keepalive is disabled. Do not attach another change listener on each scan.
@@ -352,65 +363,78 @@ async function snapshot(client){
  }
  return {changes,counts,total:roots.reduce((sum,r)=>sum+counts.get(r),0),shared,folders:result,roots,paths:new Map(result.map(x=>[x.node,x.path])),incoming:incoming.size}
 }
-function renderScan(){
- if(!catalogue||!session)return
- let selected=scope.size?folders.filter(x=>scope.has(x.node.nodeId)).map(x=>x.node):catalogue.roots
- let stack=selected.slice(),seen=new Set(),unknown=0,docs=[],idx=[],unpaired=0
- while(stack.length){
-  const dir=stack.pop()
-  if(seen.has(dir))continue
-  seen.add(dir)
-  if(!dir.name&&dir!==session.root&&dir.type===1)unknown++
-  const path=catalogue.paths.get(dir)+' / '
-  const names=new Set(dir.children.filter(n=>!n.directory&&n.name).map(n=>n.name.toLowerCase().trim()))
-  for(let n of dir.children){
-   if(n.directory){stack.push(n);continue}
-   if(!n.name){unknown++;continue}
-   let key=n.name.trim().toLowerCase()
-   if(key.endsWith('.midx'))idx.push({n,path:path+n.name,paired:names.has(key.slice(0,-5))})
-   else{let paired=names.has(key+'.midx');if(!paired)unpaired++;docs.push({path:path+n.name,paired})}
-  }
- }
- token++;cache=[];iter=null;sources=[];$('list').replaceChildren()
- for(let {n,path,paired} of idx){
-  let f=remote(n,path,token);f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(path.trim());f.on=!muted.has(n.nodeId)
-  let l=document.createElement('label'),c=document.createElement('input');f.box=c;c.type='checkbox';c.checked=f.on
-  c.onchange=()=>{f.on=c.checked;if(f.on)muted.delete(n.nodeId);else muted.add(n.nodeId);reset();touch()}
-  l.append(c,path+(paired?'':' (без оригинала)'));$('list').append(l);sources.push(f)
- }
+const isIndex=n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())
+function selection(){
+ for(const f of sources)f.on=chosen.has(f.uid)
+ $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
+ $('chosen').textContent='Выбранные индексы ('+chosen.size+')'
+ $('toggle').textContent=chosen.size===sources.length?'Снять все':'Выбрать все индексы'
+ $('list').replaceChildren()
+ for(const f of sources)if(f.on)$('list').append(checkRow(f.node,f.name,true))
+ for(const c of $('entries').querySelectorAll('input'))c.checked=chosen.has(c.value)
  reset()
- $('catalog').hidden=false;$('toggle').hidden=!idx.length
- $('summary').textContent='Папок: '+seen.size+' • Индексов: '+idx.length+' • Файлов: '+docs.length
- const outside=catalogue.total-idx.length
- $('everywhere').hidden=!scope.size
- $('everywhere').textContent='Показать все индексы MEGA ('+catalogue.total+'), включая общие папки'
- const missing=scope.size-selected.length; $('scope').textContent=scope.size?folders.filter(x=>scope.has(x.node.nodeId)).map(x=>x.path).join(' + '):'Все доступные папки MEGA'
- if(missing)$('scope').textContent+=' • Недоступно выбранных папок: '+missing
- $('addfolder').disabled=!scope.size
- $('docsum').textContent='Документы ('+docs.length+'), без индекса: '+unpaired
- $('docs').hidden=!docs.length
- $('doclist').replaceChildren()
- let shown=0
- function show(){
-
-  for(let end=Math.min(shown+100,docs.length);shown<end;shown++){
-   let d=docs[shown],p=document.createElement('p')
-   p.textContent=d.path+(d.paired?'':' — нет индекса');$('doclist').append(p)
-  }
-  $('nextdocs').hidden=shown>=docs.length;$('docs').append($('nextdocs'))
+}
+function checkRow(n,name,full=false){
+ const l=document.createElement('label'),c=document.createElement('input'),span=document.createElement('span')
+ c.type='checkbox';c.value=n.nodeId;c.checked=chosen.has(n.nodeId)
+ c.onchange=()=>{touch();if(!session)return;if(c.checked)chosen.add(n.nodeId);else chosen.delete(n.nodeId);selection()}
+ span.textContent=name
+ if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n);span.append(meta)}
+ l.append(c,span);return l
+}
+function sizeOf(n){return n.size>=1048576?(n.size/1048576).toFixed(1)+' МБ':Math.ceil((n.size||0)/1024)+' КБ'}
+function browse(id=null){
+ touch();if(!session||!catalogue)return
+ const root=catalogue.roots[0],shared=catalogue.roots.slice(1),box=$('entries'),nav=$('crumbs')
+ const dir=folders.find(x=>x.node.nodeId===id)?.node
+ if(!dir&&id!=='@shared')id=null
+ cursor=id;nav.replaceChildren();box.replaceChildren();box.scrollTop=0
+ function link(parent,title,key){
+  const b=document.createElement('button');b.textContent=title;b.onclick=()=>browse(key);parent.append(b)
  }
- const moreDocs=$('nextdocs')
- moreDocs.onclick=show
- show()
- let diag=catalogue.shared
- $('health').textContent='Синхронизация 2.1 • Изменений: '+catalogue.changes+' • '+new Date(lastScan).toLocaleTimeString('ru-RU')+' • Входящих папок: '+diag.count+' • Прочитано дополнительных имён: '+diag.opened+(unknown?' • '+diag.status:'')
- if(outside>0){
-  const paths=folders.filter(x=>!seen.has(x.node)&&x.node.children.some(n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())))
-  notice.textContent='Вне выбранных папок найдено индексов: '+outside+'. '+paths.slice(0,3).map(x=>x.path).join(' • ')+'. Нажмите «Показать все индексы MEGA».'
+ const path=[]
+ for(let d=dir;d;d=d.parent)path.unshift(d)
+ if(id==='@shared'||path.length&&path[0]!==root)path.unshift(null)
+ if(path.length>1)link(nav,'↑ Назад',path[path.length-2]?.nodeId||'@shared')
+ link(nav,'MEGA',null)
+ for(const n of path)link(nav,'› '+(n===root?'Мои файлы':n?n.name||'Без имени':'Входящие'),n?.nodeId||'@shared')
+ $('nextFiles').hidden=true;$('localActions').hidden=true
+ if(id===null){
+  link(box,'📁 Мои файлы',root.nodeId)
+  link(box,'📁 Входящие общие папки ('+shared.length+')','@shared')
   return
  }
- if(!selected.length){notice.textContent='Выбранная папка удалена или доступ изменён. Выберите другую папку.';return}
- notice.textContent=(unknown?'Не удалось прочитать имена: '+unknown+'. Откройте входящую папку в официальном приложении MEGA под рабочим аккаунтом и повторите сканирование. ':'')+(idx.length?'Индексы подключены. Поиск идёт по отмеченным файлам.':docs.length?'Документы найдены. Для поиска нужен готовый .midx в MEGA.':'Нет доступных файлов. Проверьте аккаунт и входящие папки в MEGA.') 
+ const rows=[...(dir?dir.children:shared)].sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','ru',{numeric:true}))
+ const files=rows.filter(isIndex)
+ $('localActions').hidden=!files.length
+ function mark(v){touch();if(!session||cursor!==id)return;for(const f of files)if(v)chosen.add(f.nodeId);else chosen.delete(f.nodeId);selection()}
+ $('markDir').onclick=()=>mark(true);$('unmarkDir').onclick=()=>mark(false)
+ if(!rows.length)box.textContent='Папка пуста'
+ let at=0
+ function page(){
+  for(let end=Math.min(rows.length,at+100);at<end;at++){
+   const n=rows[at],name=n.name||'Имя недоступно'
+   if(n.directory)link(box,'📁 '+name+'  ›',n.nodeId)
+   else if(isIndex(n))box.append(checkRow(n,name))
+   else{const d=document.createElement('div');d.className='doc';d.textContent='📄 '+name+' • '+sizeOf(n);box.append(d)}
+  }
+  $('nextFiles').hidden=at===rows.length
+ }
+ $('nextFiles').onclick=page;page()
+}
+function renderScan(){
+ token++;cache=[];iter=null;sources=[]
+ const ids=new Set()
+ for(const {node,path} of folders)for(const n of node.children)if(isIndex(n)&&!ids.has(n.nodeId)){
+  ids.add(n.nodeId)
+  const f=remote(n,path+' / '+n.name,token)
+  f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
+ }
+ for(const key of chosen)if(!ids.has(key))chosen.delete(key)
+ $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
+ $('health').textContent='Проводник 2.2 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ browse(cursor);selection()
+ notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
 async function rescan(){
  if(!session||scanning)return
@@ -422,33 +446,15 @@ async function rescan(){
   const data=await snapshot(client)
   if(client!==session)return
   lastScan=Date.now();catalogue=data;folders=data.folders
-  let select=$('folder')
-  select.replaceChildren(new Option('Все доступные папки MEGA — индексов: '+data.total,''))
-  folders.forEach((f,i)=>select.add(new Option(f.path+' — индексов: '+data.counts.get(f.node),String(i))))
-  if(scope.size&&!folders.some(x=>scope.has(x.node.nodeId))){
- let absent=new Option('Выбранная папка недоступна','absent');absent.disabled=true;select.add(absent);select.value='absent'
- }
-  for(let [i,f] of folders.entries())if(scope.has(f.node.nodeId)){select.value=String(i);break}
   renderScan()
  }catch(e){if(client===session)notice.textContent=(e.message==='sync'?'MEGA не подтвердила актуальность списка. ':'Не удалось обновить список MEGA. ')+(catalogue?'Сохранён предыдущий список. ':'')+'Повторите сканирование или войдите заново.'}
  finally{if(client===session){scanning=false;$('refresh').disabled=false}}
 }
-$('folder').onchange=()=>{
- touch();if(!session)return
- if(!$('addfolder').checked||!$('folder').value)scope.clear()
- let target=folders[$('folder').value]
- if(target)scope.add(target.node.nodeId)
- $('addfolder').checked=false;renderScan()
-}
-$('everywhere').onclick=()=>{
- touch();if(!session||!catalogue)return
- scope.clear();$('folder').value='';$('addfolder').checked=false;renderScan()
-}
 $('refresh').onclick=rescan
 $('toggle').onclick=()=>{
- let v=sources.some(f=>!f.on)
- for(let f of sources){f.on=f.box.checked=v;if(v)muted.delete(f.uid);else muted.add(f.uid)}
- reset();touch()
+ touch();if(!session)return
+ if(chosen.size===sources.length)chosen.clear();else for(const f of sources)chosen.add(f.uid)
+ selection()
 }
 $('off').onclick=forget
 const canStore=window.PasswordCredential && navigator.credentials?.store
