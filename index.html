@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-rxsjIqbwzljUkRvlFRIlgouHOuQoKspwpFjW7duBneQ='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-JoYTh0DWSqWR1ZVrCFw1Q2AOVSuc6NzfMaZxgoU6v1w='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -55,7 +55,11 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <div id=entries></div><button id=nextFiles hidden>Ещё 100</button>
 <div id=localActions><button id=markDir>Выбрать в папке</button><button id=unmarkDir>Снять в папке</button></div>
 </div>
-<button id=refresh>Сканировать заново</button>
+<button id=refresh>Обновить список</button>
+<button id=buildFast disabled style="width:100%;background:#00695f;color:white;margin:10px 0">Создать .fast для выбранных</button>
+<small>Сохранить карту сегментов рядом с каждым .midx в MEGA. В общей папке она будет доступна её участникам.</small>
+<div id=fastLog role=status style="font-size:14px;overflow-wrap:anywhere"></div>
+
 <div id=catalog hidden><p><b id=summary></b></p>
 <details><summary id=chosen>Выбранные индексы</summary><div id=list></div></details>
 <button id=toggle>Выбрать все / снять выбор</button><p><small id=health></small></p></div></div>
@@ -69,6 +73,53 @@ function decodeIndexBlock(bytes){
  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
  catch{return new TextDecoder('windows-1251').decode(bytes)}
 }
+// Each segment has one bit for each of the 65,536 MiniIndex buckets.
+const fastStride=8192,fastLimit=16*1024*1024
+function fastHeader(f,m){
+ return enc.encode(JSON.stringify(['MFAST1',f.uid,f.size,f.node.timestamp||0,m.Segments]))
+}
+async function digestFast(bytes){return new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))}
+async function checkFast(f,m,buf){
+ const head=fastHeader(f,m),bytes=new Uint8Array(buf)
+ if(bytes.length!==head.length+fastStride*m.Segments.length+32||!head.every((v,i)=>bytes[i]===v))throw Error('Другая версия индекса')
+ const digest=await digestFast(bytes.subarray(0,-32))
+ if(!digest.every((v,i)=>v===bytes[bytes.length-32+i]))throw Error('Повреждён .fast')
+ return bytes.subarray(head.length,-32)
+}
+async function makeFast(f,progress,alive){
+ async function read(pos,n){
+  if(!alive()||!Number.isSafeInteger(pos)||pos<0||n<1||n>fastLimit||pos+n>f.size)throw Error('Ошибка границ')
+  const data=await f.slice(pos,pos+n).arrayBuffer()
+  if(data.byteLength!==n)throw Error('Неполный ответ')
+  return new DataView(data)
+ }
+ const header=await read(0,16)
+ if(dec.decode(header).slice(0,8)!=='MINIIDX1')throw Error('Неверный формат')
+ const end=Number(header.getBigUint64(8,true)),m=JSON.parse(dec.decode(await read(end,f.size-end)))
+ if(!Array.isArray(m.Segments)||!m.Segments.length)throw Error('Нет сегментов')
+ const head=fastHeader(f,m),len=head.length+fastStride*m.Segments.length+32
+ if(len>fastLimit)throw Error('Размер .fast превышает 16 МиБ')
+ const out=new Uint8Array(len);out.set(head)
+ let done=0
+ for(let i=0;i<m.Segments.length;i+=3){
+  await Promise.all(m.Segments.slice(i,i+3).map(async(base,j)=>{
+   const table=await read(base,Math.min(288*1024,end-base)),n=table.getUint32(0,true)
+   if(n<2||n>1025)throw Error('Ошибка сегмента')
+   let start=4+n*8,offset=head.length+(i+j)*fastStride,prev=table.getUint32(start,true)
+   if(prev!==0)throw Error('Ошибка таблицы')
+   for(let h=0;h<65536;h++){
+    const next=table.getUint32(start+4*(h+1),true)
+    if(next<prev||next-prev>=n)throw Error('Ошибка таблицы')
+    if(next!==prev)out[offset+(h>>3)]|=1<<(h&7)
+    prev=next
+   }
+   if(base+start+65537*4+prev*2>end)throw Error('Неполный сегмент')
+   if(alive())progress(++done,m.Segments.length)
+  }))
+ }
+ out.set(await digestFast(out.subarray(0,-32)),len-32)
+ return {out,m}
+}
 async function* find(f,keys,report=()=>{},alive=()=>true,resume=null){
 async function read(a,n){if(!alive())throw Error("Отменено");if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Неверные границы индекса')
 let b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!==n)throw Error('Ошибка чтения');return new DataView(b)}
@@ -76,7 +127,20 @@ const u=(b,i=0)=>Number(b.getBigUint64(i,true)),h=await read(0,16)
 if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс MiniIndex')
 let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
 if(!Array.isArray(m.Segments))throw Error('Нет списка сегментов')
-async function plan(base){
+let bits=null
+if(!resume){
+ f.fastInfo='';f.fastInvalid=false
+ if(f.fast)try{
+  if(f.fast.size>fastLimit)throw Error()
+  const side=remote(f.fast,f.fast.name,token)
+  bits=await checkFast(f,m,await side.slice(0,side.size).arrayBuffer())
+ }catch{f.fastInvalid=true;f.fastInfo=' • .fast не прошёл проверку, обычный поиск'}
+}
+const hashes=bits?keys.map(hash):[]
+let skipped=0
+async function plan(base,index){
+if(bits&&hashes.some(h=>!(bits[index*fastStride+(h>>3)]&(1<<(h&7))))){skipped++;return []}
+
 const table=await read(base,f.remote&&m.Segments.length<=64?Math.min(288*1024,f.size-base):4)
 let n=table.getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
 let dir=base+4+n*8,ids
@@ -98,7 +162,7 @@ for(let segment=0;segment<segments.length;segment++){
  const base=segments[segment]
  report(segment,segments.length,0,0)
  for(let j=segment;j<Math.min(segment+3,segments.length);j++)if(!queue.has(j)){
-  queue.set(j,resume?Promise.resolve({ids:[resume.id]}):plan(segments[j]).then(ids=>({ids}),error=>({error})))
+  queue.set(j,resume?Promise.resolve({ids:[resume.id]}):plan(segments[j],j).then(ids=>({ids}),error=>({error})))
  }
  const {ids,error}=await queue.get(segment);queue.delete(segment)
  if(error)throw error
@@ -129,7 +193,9 @@ let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k))){h
 if(resume)return
 block++
 }
-}}
+}
+if(bits)f.fastInfo=' • .fast пропустил сегментов: '+skipped+' из '+segments.length
+}
 let sources=[],iter,seq=0
 function legacyDoc(text){
  const str=text.replace(/\r?\n/g,'\r')+'\r',start=2048,end=start+str.length*2,page=Math.ceil(end/512)
@@ -249,7 +315,7 @@ async function runSearch(keys,files){
     if(job.total<=25||job.total%500===0)totals(job)
    }
    if(!alive())return
-   ok++;line.textContent='✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)
+   ok++;line.textContent='✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)+(f.fastInfo||'')
   }catch(e){
    if(!alive())return
    failed++;line.textContent='Ошибка • '+f.name+' • '+e.message+' • До ошибки найдено: '+(job.total-start)
@@ -287,7 +353,7 @@ $('more').onclick=async()=>{
 }
 $('search').onsubmit=async e=>{e.preventDefault();touch()
  if(scanning){$('info').textContent='Дождитесь обновления списка MEGA.';return}
- if(session&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
+ if(session&&!creatingFast&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
  reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}await runSearch(keys,selected)}
 $('q').oninput=reset
 const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
@@ -318,7 +384,7 @@ function remote(node,name,id){
  }})}
 }
 let session=null,folders=[],deadline=0
-function clearCloud(){lastScan=0;
+function clearCloud(){lastScan=0;creatingFast=false;$('fastLog').replaceChildren();
  token++;cache=[];iter=null;sources=[];catalogue=null;scanning=false;picked.clear()
  cursor=null;chosen.clear();$('catalog').hidden=true;$('explorer').hidden=true;$('refresh').disabled=false
  for(let id of ['account','summary','health','crumbs','entries','list'])$(id).replaceChildren()
@@ -360,7 +426,7 @@ async function incomingNames(client,tree,raw,incoming){
    if(!node||node.name)continue
    try{
     node.loadMetadata(aes,{...item,k:part})
-    if(node.name)stats.opened++
+    if(node.name){stats.opened++;tree.shareKeys[id]=key}
    }catch{}
   }
  }
@@ -458,7 +524,7 @@ async function snapshot(client){
  }
  await timed(tree.reload(true))
  if(!tree.root)throw Error('folder')
- const shared=await incomingNames(client,tree,raw,incoming);raw.clear()
+ const shared=await incomingNames(client,tree,raw,incoming);for(const id of incoming)if(tree.files[id])tree.files[id].writableShare=[1,2].includes(raw.get(id)?.r);raw.clear()
  const all=Object.values(tree.files)
  for(let n of all){if(n.directory)n.children=[];n.parent=null}
  for(let n of all){
@@ -484,6 +550,7 @@ async function snapshot(client){
 }
 const isIndex=n=>!n.directory&&/\.midx$/i.test((n.name||'').trim())
 function selection(){
+ $('buildFast').disabled=creatingFast||!chosen.size
  for(const f of sources)f.on=chosen.has(f.uid)
  $('summary').textContent='Выбрано индексов: '+chosen.size+' из '+sources.length
  $('chosen').textContent='Выбранные индексы ('+chosen.size+')'
@@ -498,7 +565,7 @@ function checkRow(n,name,full=false){
  c.type='checkbox';c.value=n.nodeId;c.checked=chosen.has(n.nodeId)
  c.onchange=()=>{touch();if(!session)return;if(c.checked)chosen.add(n.nodeId);else chosen.delete(n.nodeId);selection()}
  span.textContent=name
- if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n);span.append(meta)}
+ if(!full){const meta=document.createElement('small');meta.textContent='Индекс • '+sizeOf(n)+(n.hasFast?' • .fast':'');span.append(meta)}
  l.append(c,span);return l
 }
 function sizeOf(n){return n.size>=1048576?(n.size/1048576).toFixed(1)+' МБ':Math.ceil((n.size||0)/1024)+' КБ'}
@@ -544,18 +611,73 @@ function browse(id=null){
 function renderScan(){
  token++;cache=[];iter=null;sources=[]
  const ids=new Set()
- for(const {node,path} of folders)for(const n of node.children)if(isIndex(n)&&!ids.has(n.nodeId)){
+ for(const {node,path} of folders){
+  const sidecars=new Map(node.children.filter(n=>!n.directory&&n.name?.endsWith('.fast')).map(n=>[n.name,n]))
+  for(const n of node.children)if(isIndex(n)&&!ids.has(n.nodeId)){
   ids.add(n.nodeId)
   const f=remote(n,path+' / '+n.name,token)
-  f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
- }
+  f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
+ }}
  for(const key of chosen)if(!ids.has(key))chosen.delete(key)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 2.3 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 2.4 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection()
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
+let creatingFast=false
+function getFastName(n){return n.name+'.fast'}
+function offerFast(element,name,out,reason){
+ element.textContent=reason+' '
+ const b=document.createElement('button');b.textContent='Скачать '+name
+ b.onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out]));a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ element.append(b)
+}
+$('buildFast').onclick=async()=>{
+ touch()
+ const files=sources.filter(f=>f.on)
+ if(!session||scanning||creatingFast||!files.length)return
+ const generation=token,alive=()=>!!session&&token===generation
+ creatingFast=true;$('buildFast').disabled=true;$('refresh').disabled=true
+ const log=$('fastLog');log.replaceChildren()
+ try{
+  for(const f of files){
+   if(!alive())return
+   const line=document.createElement('div'),name=getFastName(f.node),parent=f.node.parent
+   log.append(line);line.textContent='Проверяю '+name
+   try{
+    if(f.fast&&!f.fastInvalid){line.textContent=name+' уже есть. Проверка при поиске.';continue}
+    const {out,m}=await makeFast(f,(i,n)=>line.textContent=name+' • '+Math.floor(100*i/n)+'%',alive)
+    if(!alive())return
+    await checkFast(f,m,out)
+    if(!alive())return
+    if(f.fast||parent.children.some(n=>n.name===name)){
+     offerFast(line,name,out,'Файл уже существует. Для замены загрузите новую версию вручную.');continue
+    }
+    let root=parent;while(root.parent)root=root.parent
+    if(root!==catalogue.roots[0]&&(!root.writableShare||!parent.storage.shareKeys[root.nodeId])){
+     offerFast(line,name,out,'Нет подтверждённого права записи. Положите файл рядом с .midx.');continue
+    }
+    line.textContent='Сохраняю '+name
+    try{
+     const file=await timed(parent.upload({name,size:out.length},out).complete)
+     if(!alive())return
+     if(!file||file.size!==out.length)throw Error()
+     f.fast=file;f.node.hasFast=true;f.fastInvalid=false
+     if(!parent.children.includes(file))parent.children.push(file)
+     line.textContent='✓ '+name+' • '+sizeOf(file)
+     browse(cursor)
+    }catch{if(alive())offerFast(line,name,out,'Запись в MEGA не подтверждена. Проверьте папку перед ручной загрузкой.')}
+   }catch(e){if(alive())line.textContent=name+' • '+e.message}
+  }
+ }finally{
+  if(alive()){creatingFast=false;$('buildFast').disabled=!chosen.size;$('refresh').disabled=false}
+ }
+}
 async function rescan(){
+ if(creatingFast)return
  if(!session||scanning)return
  touch();if(!session)return
  const client=session
