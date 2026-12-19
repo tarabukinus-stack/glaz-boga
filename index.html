@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-JoYTh0DWSqWR1ZVrCFw1Q2AOVSuc6NzfMaZxgoU6v1w='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-8Z6ZSB5UoVRQTLLuiRQbhasp3n/0kwjaHOiDIOM9qcI='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -154,44 +154,68 @@ ids=ids?ids.filter(i=>set.has(i)):[...set];if(!ids.length)break
 }
 return ids.sort((a,b)=>a-b)
 }
-// Keep at most three segment lookups in flight and consume in source order.
-const queue=new Map()
-const segments=resume?[resume.base]:m.Segments
+// Pipeline metadata and range reads while preserving the original result order.
+const queue=new Map(),segments=resume?[resume.base]:m.Segments
+const depth=f.remote?5:1
+const safe=p=>p.then(value=>({value}),error=>({error}))
+async function prepare(index){
+ const base=segments[index],ids=resume?[resume.id]:await plan(base,index)
+ if(!ids.length||!alive())return []
+ const offsets=await read(base+4,(ids.at(-1)+2)*8)
+ const runs=[]
+ for(let pos=0;pos<ids.length;){
+  const start=u(offsets,ids[pos]*8)
+  let end=start,first=pos
+  while(pos<ids.length){
+   const id=ids[pos],a=u(offsets,id*8),b=u(offsets,(id+1)*8)
+   if(b<=a||b>base||a<end)throw Error('Ошибка границ блока')
+   if(pos>first&&(a-end>16384||b-start>1048576||b-start>2*(end-start+b-a)+32768))break
+   end=b;pos++
+  }
+  runs.push({start,end,first,stop:pos})
+ }
+ const launch=i=>{
+  const r=runs[i]
+  if(r&&!r.task&&alive())r.task=safe(read(r.start,r.end-r.start))
+ }
+ launch(0)
+ return {runs,launch,ids,offsets}
+}
 for(let segment=0;segment<segments.length;segment++){
  if(!alive())return
  const base=segments[segment]
  report(segment,segments.length,0,0)
- for(let j=segment;j<Math.min(segment+3,segments.length);j++)if(!queue.has(j)){
-  queue.set(j,resume?Promise.resolve({ids:[resume.id]}):plan(segments[j],j).then(ids=>({ids}),error=>({error})))
- }
- const {ids,error}=await queue.get(segment);queue.delete(segment)
- if(error)throw error
+ for(let j=segment;j<Math.min(segment+depth,segments.length);j++)if(!queue.has(j))queue.set(j,safe(prepare(j)))
+ const result=await queue.get(segment);queue.delete(segment)
+ if(result.error)throw result.error
  if(!alive())return
- let block=0
- const offsets=ids.length?await read(base+4,(ids.at(-1)+2)*8):null
- let batch=null,limit=0
- for(let id of ids){
-report(segment,m.Segments.length,block,ids.length)
-let hits=0
-const start=u(offsets,8*id),end=u(offsets,8*(id+1))
-if(end<=start)throw Error('Ошибка границ блока')
-if(!batch||end>limit){
- let last=block
- while(last+1<ids.length&&ids[last+1]===ids[last]+1&&u(offsets,8*(ids[last+1]+1))-start<=1048576)last++
- limit=u(offsets,8*(ids[last]+1))
- batch=await read(start,limit-start)
-}
-const chunk=new Uint8Array(batch.buffer,batch.byteOffset+batch.byteLength-(limit-start),end-start)
+ const {runs,launch,ids,offsets}=result.value
+ if(!runs)continue
+ for(let i=0;i<runs.length;i++){
+  if(!alive())return
+  launch(i+1);launch(i+2)
+  const run=runs[i],loaded=await run.task;run.task=null
+  if(loaded.error)throw loaded.error
+  const batch=loaded.value
+  for(let block=run.first;block<run.stop;block++){
+   if(!alive())return
+   const id=ids[block]
+   report(segment,segments.length,block,ids.length)
+   let hits=0
+   const start=u(offsets,8*id),end=u(offsets,8*(id+1))
+   const chunk=new Uint8Array(batch.buffer,batch.byteOffset+start-run.start,end-start)
 let stream=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),parts=[],size=0
 while(true){let {done,value}=await stream.read();if(done)break;if((size+=value.length)>16*1024*1024){await stream.cancel();throw Error('Слишком большой блок')}parts.push(value)}
 let checkpoint=performance.now()
 for(let line of decodeIndexBlock(await new Blob(parts).arrayBuffer()).split('\n')){
 if(performance.now()-checkpoint>45){await new Promise(r=>setTimeout(r,0));if(!alive())return;checkpoint=performance.now()}
 let i=line.indexOf('\t');if(i<0)continue
-let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k))){hits++;yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid,{base,id,hits}]}
+let row=excel(line.slice(i+1),f)
+const lower=row.toLowerCase();if(!keys.every(k=>lower.includes(k)))continue
+const w=lower.match(/[\p{L}\p{N}\p{M}]+/gu)||[];if(keys.every(k=>w.includes(k))){hits++;yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid,{base,id,hits}]}
 }
 if(resume)return
-block++
+}
 }
 }
 if(bits)f.fastInfo=' • .fast пропустил сегментов: '+skipped+' из '+segments.length
@@ -359,7 +383,31 @@ $('q').oninput=reset
 const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
 let token=0,expiry,cache=[]
 function timed(p){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),45000))]).finally(()=>clearTimeout(timer))}
+// Reuse a short-lived MEGA download location only within this file and session.
+const tickets=new WeakMap(),waiting=[]
+let inFlight=0
+async function limitedRead(fn){
+ if(inFlight>=6)await new Promise(resolve=>waiting.push(resolve))
+ else inFlight++
+ try{return await fn()}finally{if(waiting.length)waiting.shift()();else inFlight--}
+}
+function reader(node){
+ if(!node.api?.request||!node.nodeId)return node
+ const handle=Object.create(node),api=Object.create(node.api)
+ handle.api=api
+ api.request=(req,cb)=>{
+  if(req.a!=='g'||req.n!==node.nodeId||typeof cb!=='function')return node.api.request(req,cb)
+  let ticket=tickets.get(node)
+  if(!ticket||ticket.expires<=Date.now()){
+   const promise=new Promise((resolve,reject)=>node.api.request(req,(err,data)=>err?reject(err):resolve(data)))
+   ticket={promise,expires:Date.now()+120000};tickets.set(node,ticket)
+  }
+  return ticket.promise.then(data=>cb(null,data),err=>{tickets.delete(node);cb(err)})
+ }
+ return handle
+}
 function remote(node,name,id){
+ const file=reader(node)
  return {name,size:node.size,remote:true,slice:(a,b)=>({arrayBuffer:async()=>{
  if(deadline&&Date.now()>=deadline)forget();if(id!==token)throw Error('Папка отключена')
  touch()
@@ -369,9 +417,18 @@ function remote(node,name,id){
  return hit.bytes.slice(a-hit.start,b-hit.start)
 }
  const small=node.size<=4*1024*1024
- const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+32768))
+ const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+(node.size>=268435456?12288:32768)))
  try{
- const data=await timed(node.downloadBuffer({...(small?{}:{start,end:end-1}),maxConnections:1,forceHttps:true}))
+ const data=await limitedRead(async()=>{
+  for(let trial=0;trial<2;trial++){
+   if(id!==token)throw Error()
+   try{return await timed(file.downloadBuffer({...(small?{}:{start,end:end-1}),maxConnections:1,forceHttps:true}))}
+   catch(e){
+    tickets.delete(node)
+    if(trial||!/403|404|410|expired/i.test(e.message))throw e
+   }
+  }
+ })
  if(id!==token||data.length!==end-start)throw Error()
  const bytes=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)
  if(data.length<=4194304){
@@ -620,7 +677,7 @@ function renderScan(){
  }}
  for(const key of chosen)if(!ids.has(key))chosen.delete(key)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 2.4 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 2.5 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection()
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
