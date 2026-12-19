@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-jcV2W2HvvX8rMvj1i/M9oT1AzpTtgyj8kLbjkfBraW8='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-rxsjIqbwzljUkRvlFRIlgouHOuQoKspwpFjW7duBneQ='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -76,26 +76,48 @@ const u=(b,i=0)=>Number(b.getBigUint64(i,true)),h=await read(0,16)
 if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс MiniIndex')
 let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
 if(!Array.isArray(m.Segments))throw Error('Нет списка сегментов')
-let segment=0
-for(let base of m.Segments){
-if(resume&&base!==resume.base)continue
-report(segment,m.Segments.length,0,0)
-let n=(await read(base,4)).getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
+async function plan(base){
+const table=await read(base,f.remote&&m.Segments.length<=64?Math.min(288*1024,f.size-base):4)
+let n=table.getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
 let dir=base+4+n*8,ids
-for(let k of keys){
+for(let k of new Set(keys)){
 let d=await read(dir+hash(k)*4,8),a=d.getUint32(0,true),b=d.getUint32(4,true)
 if(a===b){ids=[];break}
-if(b-a>1024)throw Error('Ошибка списка')
+if(b<a||b-a>1024)throw Error('Ошибка списка')
 let t=await read(dir+65537*4+a*2,(b-a)*2),set=new Set()
 for(let j=0;j<t.byteLength;j+=2)set.add(t.getUint16(j,true))
 ids=ids?ids.filter(i=>set.has(i)):[...set];if(!ids.length)break
 }
-let block=0
-for(let id of ids){
-if(resume&&id!==resume.id)continue
+return ids.sort((a,b)=>a-b)
+}
+// Keep at most three segment lookups in flight and consume in source order.
+const queue=new Map()
+const segments=resume?[resume.base]:m.Segments
+for(let segment=0;segment<segments.length;segment++){
+ if(!alive())return
+ const base=segments[segment]
+ report(segment,segments.length,0,0)
+ for(let j=segment;j<Math.min(segment+3,segments.length);j++)if(!queue.has(j)){
+  queue.set(j,resume?Promise.resolve({ids:[resume.id]}):plan(segments[j]).then(ids=>({ids}),error=>({error})))
+ }
+ const {ids,error}=await queue.get(segment);queue.delete(segment)
+ if(error)throw error
+ if(!alive())return
+ let block=0
+ const offsets=ids.length?await read(base+4,(ids.at(-1)+2)*8):null
+ let batch=null,limit=0
+ for(let id of ids){
 report(segment,m.Segments.length,block,ids.length)
 let hits=0
-let off=await read(base+4+8*id,16),chunk=await read(u(off),u(off,8)-u(off))
+const start=u(offsets,8*id),end=u(offsets,8*(id+1))
+if(end<=start)throw Error('Ошибка границ блока')
+if(!batch||end>limit){
+ let last=block
+ while(last+1<ids.length&&ids[last+1]===ids[last]+1&&u(offsets,8*(ids[last+1]+1))-start<=1048576)last++
+ limit=u(offsets,8*(ids[last]+1))
+ batch=await read(start,limit-start)
+}
+const chunk=new Uint8Array(batch.buffer,batch.byteOffset+batch.byteLength-(limit-start),end-start)
 let stream=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),parts=[],size=0
 while(true){let {done,value}=await stream.read();if(done)break;if((size+=value.length)>16*1024*1024){await stream.cancel();throw Error('Слишком большой блок')}parts.push(value)}
 let checkpoint=performance.now()
@@ -107,7 +129,6 @@ let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k))){h
 if(resume)return
 block++
 }
-segment++
 }}
 let sources=[],iter,seq=0
 function legacyDoc(text){
@@ -200,7 +221,7 @@ function totals(job){
  $('more').hidden=job.shown>=job.total
 }
 async function runSearch(keys,files){
- const job=active={keys,total:0,shown:0,parts:[],next:0}
+ const began=performance.now();const job=active={keys,total:0,shown:0,parts:[],next:0}
  const alive=()=>job===active
  $('go').disabled=true;$('meter').hidden=false;$('meter').className='';$('records').open=false;$('strip').hidden=false
  let ok=0,failed=0
@@ -238,7 +259,7 @@ async function runSearch(keys,files){
  $('strip').hidden=true;$('moving').textContent='';$('meter').className=failed?'bad':''
  $('track').value=Math.floor(100*ok/files.length)
  $('percent').textContent=failed?'Проверено не всё • Ошибок: '+failed:'100% • Поиск завершён'
- $('step').textContent='Полностью проверено индексов: '+ok+' из '+files.length
+ $('step').textContent='Полностью проверено индексов: '+ok+' из '+files.length+' • '+((performance.now()-began)/1000).toFixed(1)+' с'
  $('records').open=!!failed;$('go').disabled=false;totals(job)
 }
 $('more').onclick=async()=>{
@@ -277,13 +298,21 @@ function remote(node,name,id){
  if(deadline&&Date.now()>=deadline)forget();if(id!==token)throw Error('Папка отключена')
  touch()
  let hit=cache.find(c=>c.node===node&&a>=c.start&&b<=c.end)
- if(hit)return hit.bytes.slice(a-hit.start,b-hit.start)
- const start=Math.floor(a/16)*16,end=Math.min(node.size,Math.max(b,start+32768))
+ if(hit){
+ cache.splice(cache.indexOf(hit),1);cache.unshift(hit)
+ return hit.bytes.slice(a-hit.start,b-hit.start)
+}
+ const small=node.size<=4*1024*1024
+ const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+32768))
  try{
- const data=await timed(node.downloadBuffer({start,end:end-1,maxConnections:1,forceHttps:true}))
+ const data=await timed(node.downloadBuffer({...(small?{}:{start,end:end-1}),maxConnections:1,forceHttps:true}))
  if(id!==token||data.length!==end-start)throw Error()
  const bytes=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)
- if(data.length<=262144){cache.unshift({node,start,end,bytes});cache.length=Math.min(16,cache.length)}
+ if(data.length<=4194304){
+  cache.unshift({node,start,end,bytes})
+  let total=0
+  for(let i=0;i<cache.length;i++)if((total+=cache[i].bytes.byteLength)>33554432||i>=512){cache.length=i;break}
+ }
  return bytes.slice(a-start,b-start)
  }catch{throw Error('MEGA не отдала фрагмент. Проверьте сеть, лимит передачи и доступ к папке.')}
  }})}
@@ -522,7 +551,7 @@ function renderScan(){
  }
  for(const key of chosen)if(!ids.has(key))chosen.delete(key)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Проводник 2.2 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
+ $('health').textContent='Проводник 2.3 • '+new Date(lastScan).toLocaleTimeString('ru-RU')+(catalogue.changes===null?' • Актуальность не подтверждена':' • Изменений: '+catalogue.changes)
  browse(cursor);selection()
  notice.textContent=sources.length?'Отметьте индексы в одной или нескольких папках.':'В полученном списке нет .midx. Проверьте входящие папки.'
 }
