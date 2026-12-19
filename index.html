@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-YH+1DEIrbMEFRQpHZL0Iz0Zvk9CMnRcxQtX8llSYm1E='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-jcV2W2HvvX8rMvj1i/M9oT1AzpTtgyj8kLbjkfBraW8='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Глаз Бога • Поиск</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f2f5fa;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#163951;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e7f4f2;color:#00645b;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#00796e;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#00796e;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#more{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#00796e;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -24,6 +24,17 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 #entries .doc{padding:11px;font-size:14px;overflow-wrap:anywhere}
 #entries input,#list input{flex:none;width:18px;height:18px}#entries label:has(:checked){background:#e7f7f1}#list label{overflow-wrap:anywhere}
 #picker #summary{color:#00695d}#explorer #crumbs button{padding:7px}
+#meter{min-width:0;background:white;padding:14px;border:1px solid #dce5ee;border-radius:14px;margin:10px 0}
+#meter progress{display:block;width:100%;accent-color:#00796e;height:14px;margin:6px 0}
+#meter b{color:#00675f}#meter.bad b{color:#a43b14}
+#strip{overflow:hidden;white-space:nowrap;color:#50667b;font-size:14px}
+#moving{display:inline-block;min-width:100%;padding-right:32px;animation:run 14s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+#strip:hover span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#moving{animation:none;white-space:normal;overflow-wrap:anywhere}}
+#logbook{font-size:14px;overflow-wrap:anywhere;max-height:185px;overflow:auto}
+#logbook div{padding:5px 0;border-top:1px solid #eee}
+@media(min-width:960px){#statusBox{grid-column:2;min-width:0}}
 </style>
 <header><span>ГБ</span>Глаз Бога<small id=mode>На устройстве</small></header>
 <h1>Поиск по документам</h1>
@@ -49,7 +60,7 @@ article label{padding:0;border:0;cursor:pointer}article:has(input:checked){backg
 <details><summary id=chosen>Выбранные индексы</summary><div id=list></div></details>
 <button id=toggle>Выбрать все / снять выбор</button><p><small id=health></small></p></div></div>
 <small id=notice role=status>После входа приложение найдёт индексы во всех доступных папках MEGA.</small></section>
-</aside><div id=info role=status>Все слова запроса должны быть в одной строке.</div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
+</aside><div id=statusBox><div id=meter hidden><b id=percent></b><progress id=track max=100 value=0 aria-label="Выполнение поиска"></progress><div id=strip><span id=moving></span></div><small id=step></small><details id=records><summary>По каждому индексу</summary><div id=logbook></div></details></div><div id=info role=status>Все слова запроса должны быть в одной строке.</div></div><div id=bar hidden><span id=num></span><button id=all>Выбрать показанные</button><button id=empty>Снять все</button><button id=pdf>PDF</button><button id=doc>DOC</button><button id=word>DOCX</button></div><div id=out></div><button hidden id=more>Показать ещё</button>
 <script src="mega.js" integrity="sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc="></script><script src="pdfmake.min.js" integrity="sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c="></script><script src="vfs_fonts.js" integrity="sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg="></script><script src="word.js" integrity="sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20="></script><script src="cfb.js" integrity="sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU="></script><script>
 const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder()
 const words=s=>s.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[]
@@ -58,13 +69,17 @@ function decodeIndexBlock(bytes){
  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
  catch{return new TextDecoder('windows-1251').decode(bytes)}
 }
-async function* find(f,keys){
-async function read(a,n){if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Неверные границы индекса')
+async function* find(f,keys,report=()=>{},alive=()=>true,resume=null){
+async function read(a,n){if(!alive())throw Error("Отменено");if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Неверные границы индекса')
 let b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!==n)throw Error('Ошибка чтения');return new DataView(b)}
 const u=(b,i=0)=>Number(b.getBigUint64(i,true)),h=await read(0,16)
 if(dec.decode(h).slice(0,8)!=='MINIIDX1')throw Error('Нужен индекс MiniIndex')
 let m=JSON.parse(dec.decode(await read(u(h,8),f.size-u(h,8))))
+if(!Array.isArray(m.Segments))throw Error('Нет списка сегментов')
+let segment=0
 for(let base of m.Segments){
+if(resume&&base!==resume.base)continue
+report(segment,m.Segments.length,0,0)
 let n=(await read(base,4)).getUint32(0,true);if(n<2||n>1025)throw Error('Неверный сегмент')
 let dir=base+4+n*8,ids
 for(let k of keys){
@@ -75,17 +90,26 @@ let t=await read(dir+65537*4+a*2,(b-a)*2),set=new Set()
 for(let j=0;j<t.byteLength;j+=2)set.add(t.getUint16(j,true))
 ids=ids?ids.filter(i=>set.has(i)):[...set];if(!ids.length)break
 }
+let block=0
 for(let id of ids){
+if(resume&&id!==resume.id)continue
+report(segment,m.Segments.length,block,ids.length)
+let hits=0
 let off=await read(base+4+8*id,16),chunk=await read(u(off),u(off,8)-u(off))
 let stream=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),parts=[],size=0
 while(true){let {done,value}=await stream.read();if(done)break;if((size+=value.length)>16*1024*1024){await stream.cancel();throw Error('Слишком большой блок')}parts.push(value)}
+let checkpoint=performance.now()
 for(let line of decodeIndexBlock(await new Blob(parts).arrayBuffer()).split('\n')){
+if(performance.now()-checkpoint>45){await new Promise(r=>setTimeout(r,0));if(!alive())return;checkpoint=performance.now()}
 let i=line.indexOf('\t');if(i<0)continue
-let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k)))yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid]
+let row=excel(line.slice(i+1),f),w=words(row);if(keys.every(k=>w.includes(k))){hits++;yield [f.remote?f.name.replace(/\.midx$/i,''):m.Name,line.slice(0,i),row,f.uid,{base,id,hits}]}
 }
+if(resume)return
+block++
 }
+segment++
 }}
-let uid=0,sources=[],iter,seq=0,count,errors
+let sources=[],iter,seq=0
 function legacyDoc(text){
  const str=text.replace(/\r?\n/g,'\r')+'\r',start=2048,end=start+str.length*2,page=Math.ceil(end/512)
  let w=new Uint8Array((page+2)*512),t=new Uint8Array(4096)
@@ -147,7 +171,8 @@ async function report(type){
 $('pdf').onclick=()=>report('pdf')
 $('word').onclick=()=>report('word')
 
-function reset(){seq++;$('out').replaceChildren();sync();$('more').hidden=true;$('go').disabled=false;$('info').textContent='Индексов для поиска: '+sources.filter(x=>x.on).length}
+let active=null
+function reset(){seq++;active=null;$('meter').hidden=true;$('moving').textContent='';$('logbook').replaceChildren();$('more').disabled=false;$('out').replaceChildren();sync();$('more').hidden=true;$('go').disabled=false;$('info').textContent='Индексов для поиска: '+sources.filter(x=>x.on).length}
 function excel(row,f){
  if(!f.dates)return row
  return row.replace(/^(\d{5}(?:\.\d+)?)(?= \||$)/,raw=>{
@@ -156,9 +181,7 @@ function excel(row,f){
  return iso.slice(0,10).split('-').reverse().join('.')+(n%1?' '+iso.slice(11,19):'')
  })
 }
-async function* all(keys,selected,errs){for(let f of selected)try{yield* find(f,keys)}catch(e){errs.push(f.name+' — '+e.message)}}
-async function page(){let s=seq;$('go').disabled=true;$('more').hidden=true;$('info').textContent='Идёт поиск…'
-for(let i=0;i<25;i++){let {value,done}=await iter.next();if(s!==seq)return;if(done)break
+function draw(value){
 let [name,loc,raw,source]=value,row=raw.replace(/[ \t]*\|[ \t]*/g,'   ').replace(/\t/g,'   '),a=document.createElement('article'),b=document.createElement('b'),t=document.createElement('small'),p=document.createElement('p'),c=document.createElement('button')
 loc=String(loc).replace(/^sheet(\d+)\.xml \/ (\d+)$/i,'$2, лист $1')
 b.textContent=name;t.textContent=(/\.docx$/i.test(name)?'Абзац ':'Строка ')+loc;p.textContent=row;c.textContent='Копировать';c.onclick=async()=>{try{await navigator.clipboard.writeText(row);c.textContent='Скопировано'}catch{c.textContent='Выделите текст вручную'}}
@@ -171,13 +194,80 @@ if(/�|[а-яіїєґ]\?+[а-яіїєґ]/iu.test(row)){
  warn.textContent='Возможно, буквы потеряны в индексе. Проверьте исходный файл и пересоздайте индекс из UTF-8.'
  a.append(warn)
 }
-$('out').append(a);sync();count++;if(i===24)$('more').hidden=false}
-$('go').disabled=false;$('info').textContent='Найдено строк: '+count+($('more').hidden?'':' • показана часть')+' '+errors.join(' / ')}
-$('more').onclick=page
+$('out').append(a)}
+function totals(job){
+ $('info').textContent='Найдено строк: '+job.total+' • Показано: '+job.shown
+ $('more').hidden=job.shown>=job.total
+}
+async function runSearch(keys,files){
+ const job=active={keys,total:0,shown:0,parts:[],next:0}
+ const alive=()=>job===active
+ $('go').disabled=true;$('meter').hidden=false;$('meter').className='';$('records').open=false;$('strip').hidden=false
+ let ok=0,failed=0
+ totals(job)
+ for(const f of files){
+  if(!alive())return
+  const title=f.name.split(' / ').pop(),line=document.createElement('div'),start=job.total
+  $('logbook').append(line);line.textContent='Проверяется • '+f.name
+  $('moving').textContent=('Поиск • '+title+'     •     ').repeat(4)
+  const report=(seg,len,b,n)=>{
+   if(!alive())return
+   const pct=Math.min(99,Math.floor(100*(ok+(len?(seg+(n?b/n:0))/len:0))/files.length))
+   $('percent').textContent=pct+'% • Индекс '+(ok+failed+1)+' из '+files.length
+   $('track').value=pct
+   $('step').textContent=title+(len?' • Сегмент '+(seg+1)+' из '+len+(n?' • Блок '+(b+1)+' из '+n:''):' • Открываю индекс')
+  }
+  report(0,0)
+  try{
+   for await(const value of find(f,keys,report,alive)){
+    if(!alive())return
+    const ref=value[4]
+    if(ref.hits===1)job.parts.push({f,base:ref.base,id:ref.id,hits:0,used:0})
+    const part=job.parts.at(-1);part.hits++;job.total++
+    if(job.shown<25){draw(value);part.used++;job.shown++;sync()}
+    if(job.total<=25||job.total%500===0)totals(job)
+   }
+   if(!alive())return
+   ok++;line.textContent='✓ Полностью • '+f.name+' • Найдено: '+(job.total-start)
+  }catch(e){
+   if(!alive())return
+   failed++;line.textContent='Ошибка • '+f.name+' • '+e.message+' • До ошибки найдено: '+(job.total-start)
+  }
+  totals(job)
+ }
+ $('strip').hidden=true;$('moving').textContent='';$('meter').className=failed?'bad':''
+ $('track').value=Math.floor(100*ok/files.length)
+ $('percent').textContent=failed?'Проверено не всё • Ошибок: '+failed:'100% • Поиск завершён'
+ $('step').textContent='Полностью проверено индексов: '+ok+' из '+files.length
+ $('records').open=!!failed;$('go').disabled=false;totals(job)
+}
+$('more').onclick=async()=>{
+ const job=active;if(!job)return
+ $('more').disabled=true
+ try{
+  const end=Math.min(job.total,job.shown+25)
+  while(job.shown<end){
+   const p=job.parts[job.next]
+   if(!p)throw Error()
+   if(p.used===p.hits){job.next++;continue}
+   const before=p.used
+   for await(const value of find(p.f,job.keys,()=>{},()=>active===job,p)){
+    if(active!==job)return
+    if(value[4].hits<=p.used)continue
+    draw(value);job.shown++;p.used++
+    if(job.shown===end||p.used===p.hits)break
+   }
+   if(active!==job)return
+   if(before===p.used)throw Error()
+  }
+  totals(job);sync()
+ }catch{if(job===active)$('info').textContent='Не удалось загрузить следующие строки. Повторите попытку.'}
+ finally{if(active===job)$('more').disabled=false}
+}
 $('search').onsubmit=async e=>{e.preventDefault();touch()
  if(scanning){$('info').textContent='Дождитесь обновления списка MEGA.';return}
  if(session&&Date.now()-lastScan>60000){$('info').textContent='Проверяю изменения в MEGA…';await rescan()}
- reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}count=0;errors=[];iter=all(keys,selected,errors);page()}
+ reset();let keys=words($('q').value),selected=sources.filter(x=>x.on);if(!keys.length||!selected.length){$('info').textContent=!session?'Войдите в рабочий аккаунт MEGA.':!selected.length?'Нет доступных индексов для поиска. Проверьте список MEGA.':'Введите слово';return}await runSearch(keys,selected)}
 $('q').oninput=reset
 const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
 let token=0,expiry,cache=[]
