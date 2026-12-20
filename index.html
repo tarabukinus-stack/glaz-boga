@@ -1,4 +1,4 @@
-<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-hmq96/fYlJ4crpTK3wei3NrAHgJjLDryd7zZeqTlvQs='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-ObkM6i+WxWnH2ubG3q4yAPUrFbUvjUnGfDD3/yXWHrY='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f1f6fd;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#00376f;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e4efff;color:#004893;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#0057b8;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#0057b8;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#pagerEnd{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#0057b8;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -441,6 +441,203 @@ async function buildOnline(f,progress,alive){
  f.node.onlineReady=true
  return 'Готово • частин: '+parts.length
 }
+// Each shard covers consecutive complete blocks in one segment. Each bucket
+// stores two 32-bit token fingerprints and a 16-bit block number per hit.
+const turboPage=32768,turboLimit=1000000
+function turboPrefix(f){return 'mi6-'+f.uid+'-'+f.size+'-'+(f.node.timestamp||0)+(f.dates?'-d':'')}
+function turboHash(word){
+ // All three Ukrainian phone forms share a page. Final matching still checks the original tokens.
+ if((word.length===10&&word[0]==='0'||word.length===12&&word.startsWith('380'))&&/^\d+$/.test(word))word=word.slice(-9)
+ let a=2166136261,b=0x9e3779b9
+ for(let i=0;i<word.length;i++){
+  const c=word.charCodeAt(i)
+  a=Math.imul(a^c,16777619)
+  b=Math.imul(b^c,0x5bd1e995);b^=b>>>15
+ }
+ return [a>>>0,b>>>0]
+}
+async function turboDecode(chunk){
+ const reader=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+ const parts=[];let size=0
+ while(true){
+  const {done,value}=await reader.read();if(done)break
+  if((size+=value.length)>16777216){await reader.cancel();throw Error('Блок завеликий')}
+  parts.push(value)
+ }
+ if(parts.length===1)return decodeIndexBlock(parts[0])
+ const bytes=new Uint8Array(size);let offset=0
+ for(const part of parts){bytes.set(part,offset);offset+=part.length}
+ return decodeIndexBlock(bytes)
+}
+async function turboPack(meta){
+ const body=await compressed(enc.encode(JSON.stringify(meta)))
+ const out=new Uint8Array(32+body.length)
+ out.set(await digestFast(body));out.set(body,32);return out
+}
+async function turboUnpack(node){
+ const data=await sideBytes(node),body=data.subarray(32)
+ ensurePart(data.length>32&&(await digestFast(body)).every((b,i)=>b===data[i]))
+ return JSON.parse(dec.decode(await compressed(body,true)))
+}
+function verifyTurbo(meta,stamp,i,files){
+ ensurePart(meta.stamp===stamp&&meta.i===i&&meta.offsets.length>=2&&meta.offsets.length<=1025)
+ let next=0
+ for(const part of meta.parts){
+  const node=files.get(part.name)
+  ensurePart(node&&node.nodeId===part.uid&&node.size===part.size&&part.first===next&&part.stop>next&&part.stop<meta.offsets.length)
+  ensurePart(part.dir.length===2049&&part.dir[0]===0&&Math.max(1,part.dir[2048]*10)===part.size&&part.sums.length===Math.ceil(part.size/turboPage))
+  next=part.stop
+ }
+ ensurePart(next===meta.offsets.length-1)
+ return meta
+}
+async function buildTurbo(f,progress,alive){
+ const files=f.onlineFiles,parent=f.node.parent,prefix=turboPrefix(f)
+ let root=parent;while(root.parent)root=root.parent
+ if(root!==catalogue.roots[0]&&(!root.writableShare||!parent.storage?.shareKeys?.[root.nodeId]))throw Error('Потрібне право запису')
+ async function idle(){
+  while(alive()&&$('go').disabled)await new Promise(r=>setTimeout(r,350))
+  if(!alive())throw Error('Скасовано')
+ }
+ async function read(a,n){
+  await idle();ensurePart(Number.isSafeInteger(a)&&a>=0&&n>0&&n<=16777216&&a+n<=f.size)
+  const b=await f.slice(a,a+n).arrayBuffer();ensurePart(b.byteLength===n);return new DataView(b)
+ }
+ async function put(name,data){
+  await idle()
+  if(files.has(name))return files.get(name)
+  ensurePart(!parent.children.some(n=>n.name===name))
+  const node=await timed(parent.upload({name,size:data.length},data).complete,180000)
+  ensurePart(node?.nodeId&&node.size===data.length)
+  if(!parent.children.includes(node))parent.children.push(node)
+  files.set(name,node);return node
+ }
+ const head=await read(0,16),end=Number(head.getBigUint64(8,true))
+ ensurePart(dec.decode(head).startsWith('MINIIDX1'))
+ const m=JSON.parse(dec.decode(await read(end,f.size-end))),stamp=await indexStamp(f,m)
+ const total=m.Segments.length;ensurePart(total>0)
+ let directory=[],budget=0
+ for(let i=0;i<total;i++){
+  await idle()
+  const base=m.Segments[i],stem=prefix+'-'+i,marker=stem+'.tmap'
+  progress(i,total)
+  if(files.has(marker)){
+   const previous=verifyTurbo(await turboUnpack(files.get(marker)),stamp,i,files)
+   if(directory){budget+=JSON.stringify(previous).length;if(budget<6000000)directory.push(previous);else directory=null}
+   continue
+  }
+  const head=await read(base,Math.min(8204,f.size-base)),n=head.getUint32(0,true)
+  ensurePart(n>=2&&n<=1025)
+  const offsets=Array.from({length:n},(_,j)=>Number(head.getBigUint64(4+j*8,true)))
+  ensurePart(offsets.every((v,j)=>Number.isSafeInteger(v)&&v>=16&&v<=base&&(!j||v>offsets[j-1])))
+  const parts=[]
+  let first=0,items=0,blocks=[],lastYield=performance.now()
+  async function flush(stop){
+   const counts=new Uint32Array(2049)
+   for(const block of blocks)for(let k=0;k<block.length;k+=2)counts[(block[k]&2047)+1]++
+   for(let k=1;k<counts.length;k++)counts[k]+=counts[k-1]
+   const cursor=counts.slice(),out=new Uint8Array(Math.max(1,items*10)),v=new DataView(out.buffer)
+   for(let j=0;j<blocks.length;j++){
+    const block=blocks[j]
+    for(let k=0;k<block.length;k+=2){
+     const pos=10*cursor[block[k]&2047]++
+     v.setUint32(pos,block[k],true);v.setUint32(pos+4,block[k+1],true);v.setUint16(pos+8,first+j,true)
+    }
+   }
+   blocks=[];items=0
+   const sums=[]
+   for(let at=0;at<out.length;at+=turboPage)sums.push(await fingerprint(out.subarray(at,at+turboPage)))
+   const name=stem+'-'+first+'-'+(await fingerprint(out)).slice(0,24)+'.turbo'
+   const node=await put(name,out);ensurePart(node.size===out.length)
+   parts.push({name,uid:node.nodeId,first,stop,dir:[...counts],sums,size:out.length});first=stop
+  }
+  for(let j=0;j<n-1;){
+   let stop=j+1
+   while(stop<n-1&&offsets[stop+1]-offsets[j]<=2097152)stop++
+   const from=offsets[j],chunk=await read(from,offsets[stop]-from)
+   while(j<stop){
+    await idle()
+    const raw=await turboDecode(new Uint8Array(chunk.buffer,offsets[j]-from,offsets[j+1]-offsets[j]))
+    const set=new Set()
+    for(const line of raw.split('\n')){
+     const t=line.indexOf('\t');if(t<0)continue
+     for(const w of words(excel(line.slice(t+1),f)))set.add(w)
+    }
+    if(items&&items+set.size>turboLimit)await flush(j)
+    ensurePart(set.size<=turboLimit)
+    const block=new Uint32Array(set.size*2);let k=0
+    for(const w of set){const [a,b]=turboHash(w);block[k++]=a;block[k++]=b}
+    blocks.push(block);items+=set.size;j++
+    if(performance.now()-lastYield>40){
+     progress(i+j/(n-1),total)
+     await (globalThis.scheduler?.yield?.()??new Promise(r=>setTimeout(r,0)))
+     lastYield=performance.now()
+    }
+   }
+  }
+  await flush(n-1)
+  const meta={stamp,i,offsets,parts}
+  verifyTurbo(meta,stamp,i,files)
+  await put(marker,await turboPack(meta))
+  if(directory){budget+=JSON.stringify(meta).length;if(budget<6000000)directory.push(meta);else directory=null}
+ }
+ await put(prefix+'.tready',await turboPack({stamp,total,directory}))
+}
+async function turboLookup(f,m,alternatives,alive){
+ const stamp=await indexStamp(f,m),files=f.onlineFiles,prefix=turboPrefix(f)
+ const groups=alternatives.map(g=>[...new Map(g.map(w=>{const pair=turboHash(w);return [pair.join(','),pair]})).values()])
+ let directory=null
+ const ready=files.get(prefix+'.tready')
+ if(ready)try{
+  const summary=await turboUnpack(ready)
+  if(summary.stamp===stamp&&summary.total===m.Segments.length)directory=summary.directory
+ }catch{}
+ return async i=>{
+  const marker=files.get(prefix+'-'+i+'.tmap')
+  if(!marker)return null
+  const meta=verifyTurbo(directory?.[i]??await turboUnpack(marker),stamp,i,files)
+  const ids=[],positions=new Map();positions.row=[]
+  for(const part of meta.parts){
+   const file=remote(files.get(part.name),part.name,token),pages=new Map()
+   async function page(j){
+    if(!pages.has(j))pages.set(j,(async()=>{
+     ensurePart(alive())
+     const bytes=new Uint8Array(await file.slice(j*turboPage,Math.min(file.size,(j+1)*turboPage)).arrayBuffer())
+     ensurePart(await fingerprint(bytes)===part.sums[j]);return bytes
+    })())
+    return pages.get(j)
+   }
+   let keep
+   for(const group of groups){
+    const hits=new Set()
+    await Promise.all(group.map(async([a,b])=>{
+     const key=a&2047,start=part.dir[key]*10,end=part.dir[key+1]*10
+     ensurePart(start>=0&&end>=start&&end<=file.size)
+     if(start===end)return
+     const bytes=new Uint8Array(end-start)
+     for(let pos=start;pos<end;){
+      const data=await page(Math.floor(pos/turboPage)),off=pos%turboPage,len=Math.min(end-pos,data.length-off)
+      ensurePart(len>0);bytes.set(data.subarray(off,off+len),pos-start);pos+=len
+     }
+     const v=new DataView(bytes.buffer)
+     for(let p=0;p<bytes.length;p+=10){
+      if(v.getUint32(p,true)!==a||v.getUint32(p+4,true)!==b)continue
+      const id=v.getUint16(p+8,true);ensurePart(id>=part.first&&id<part.stop)
+      if(!keep||keep.has(id))hits.add(id)
+     }
+    }))
+    keep=hits;if(!keep.size)break
+   }
+   for(const id of keep){
+    const a=meta.offsets[id],b=meta.offsets[id+1]
+    ensurePart(a>=16&&b>a&&b<=m.Segments[i])
+    ids.push(id);positions.set(id,positions.row.length);positions.row.push(id,a,b)
+   }
+  }
+  return {ids:ids.sort((a,b)=>a-b),positions}
+ }
+}
+
 async function* find(f,keys,report=()=>{},alive=()=>true,resume=null,parallel=1){
 async function read(a,n){if(!resume&&paused)await paused.promise;if(!alive())throw Error("Скасовано");if(!Number.isSafeInteger(a)||a<0||n<0||n>16*1024*1024||a+n>f.size)throw Error('Хибні межі індексу')
 let b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!==n)throw Error('Помилка читання');return new DataView(b)}
@@ -451,16 +648,17 @@ if(!Array.isArray(m.Segments))throw Error('Немає списку сегмен�
 const alternatives=keys.map(variants)
 const numeric=alternatives.filter(g=>!f.dates&&g.every(k=>/^\d{8,}$/.test(k)))
 const hashes=alternatives.map(group=>[...new Set(group.map(hash))])
-let bits=null,online=null,accelerated=0,narrow=null
+let turbo=null,turboUsed=0,turboMiss=false,bits=null,online=null,accelerated=0,narrow=null
 if(!resume&&!keys.length)f.fastInfo=""
 if(!resume&&keys.length){
  f.fastInfo='';f.fastInvalid=false
  try{narrow=await narrowBlocks(f,keys)}catch{}
  if(narrow)f.fastInfo=' • Уточнення за .qidx'
- if(!narrow&&f.onlineFiles?.has(onlinePrefix(f)+'.meta'))try{
+ if(f.onlineFiles?.has(turboPrefix(f)+'-0.tmap'))try{turbo=await turboLookup(f,m,alternatives,alive)}catch{}
+ if((!turbo||!f.node.turboReady)&&!narrow&&f.onlineFiles?.has(onlinePrefix(f)+'.meta'))try{
   online=await onlineLookup(f,m,hashes,alive)
  }catch{f.fastInfo=' • Онлайн-карта недоступна, звичайний пошук'}
- if(!narrow&&!online&&f.fast)try{
+ if(!turbo&&!narrow&&!online&&f.fast)try{
   if(f.fast.size>fastLimit)throw Error()
   const side=remote(f.fast,f.fast.name,token)
   bits=await checkFast(f,m,await side.slice(0,side.size).arrayBuffer())
@@ -479,6 +677,10 @@ async function plan(base,index){
   if(!matches)return {ids:[]}
   if(matches.size<=8)return {ids:[...matches]}
  }
+ if(turbo)try{
+  const group=await turbo(index)
+  if(group){turboUsed++;return group}
+ }catch{turboMiss=true}
  if(online)try{const result=await online(index);accelerated++;return result}
  catch{f.fastInfo=' • Частина карти недоступна. Для решти сегментів діє звичайний пошук'}
  if(bits&&hashes.some(group=>group.every(h=>!(bits[index*fastStride+(h>>3)]&(1<<(h&7)))))){skipped++;return {ids:[]}}
@@ -565,14 +767,7 @@ for(let segment=0;segment<segments.length;segment++){
    let hits=0
    const start=u(offsets,8*id),end=u(offsets,8*(id+1))
    const chunk=new Uint8Array(batch.buffer,batch.byteOffset+start-run.start,end-start)
-let stream=new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),parts=[],size=0
-while(true){let {done,value}=await stream.read();if(done)break;if((size+=value.length)>16*1024*1024){await stream.cancel();throw Error('Блок завеликий')}parts.push(value)}
-let bytes=parts[0]||new Uint8Array()
-if(parts.length>1){
- bytes=new Uint8Array(size);let at=0
- for(const p of parts){bytes.set(p,at);at+=p.length}
-}
-const text=decodeIndexBlock(bytes)
+const text=await turboDecode(chunk)
 if(numeric.length&&!numeric.every(g=>g.some(k=>text.includes(k))))continue
 let checkpoint=performance.now()
 for(let line of text.split('\n')){
@@ -588,7 +783,8 @@ if(resume)return
 }
 }
 }
-if(online)f.fastInfo+=' • За онлайн-картою: '+accelerated+' з '+segments.length
+if(turbo)f.fastInfo+=' • Turbo: '+turboUsed+' з '+segments.length+(turboMiss?' • Частина карт недоступна, використано звичайний пошук':'')
+if(online&&accelerated)f.fastInfo+=' • За онлайн-картою: '+accelerated+' з '+segments.length
 if(bits)f.fastInfo=' • .fast пропустив сегментів: '+skipped+' з '+segments.length
 }
 let sources=[],iter,seq=0
@@ -1176,7 +1372,7 @@ $('q').oninput=()=>{reset();showQuick()}
 try{globalThis.caches?.delete('glaz-boga-blocks-v1').catch(()=>{})}catch{}
 const cloud=$('cloud'),notice=$('notice'),connect=$('connect')
 let token=0,expiry,cache=[]
-function timed(p){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),45000))]).finally(()=>clearTimeout(timer))}
+function timed(p,timeout=45000){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('timeout')),timeout))]).finally(()=>clearTimeout(timer))}
 // Reuse a short-lived MEGA download location only within this file and session.
 const pendingReads=new WeakMap(),tickets=new WeakMap(),waiting=[]
 let inFlight=0
@@ -1210,7 +1406,7 @@ function remote(node,name,id){
  cache.splice(cache.indexOf(hit),1);cache.unshift(hit)
  return hit.bytes.slice(a-hit.start,b-hit.start)
 }
- const small=node.size<=4*1024*1024&&(!name.endsWith(".post")||node.size<=pageBytes)
+ const small=node.size<=4*1024*1024&&(!/\.(post|turbo)$/.test(name)||node.size<=turboPage)
  const start=small?0:Math.floor(a/16)*16,end=small?node.size:Math.min(node.size,Math.max(b,start+(node.size>=268435456?12288:32768)))
  try{
  let pending=pendingReads.get(node)
@@ -1439,7 +1635,7 @@ function selection(change=true){
  const missing=remembered.size-chosen.size
  $('pinned').hidden=false
  $('clearChosen').hidden=!remembered.size
- $('rememberStatus').textContent=(saveFailed?'Браузер не зберіг вибір.': 'Вибір збережено. Карти автоматично записуються в MEGA й доступні учасникам спільної папки.')+(missing?' Недоступно: '+missing+'. Не включено до пошуку.':'')
+ $('rememberStatus').textContent=(saveFailed?'Браузер не зберіг вибір.': 'Turbo один раз читає весь вибраний індекс. Карти зберігаються в MEGA й доступні учасникам спільної папки.')+(missing?' Недоступно: '+missing+'. Не включено до пошуку.':'')
 
  scheduleMaps()
  for(const f of sources)f.on=chosen.has(f.uid)
@@ -1461,7 +1657,8 @@ function checkRow(n,name,full=false){
  c.onchange=()=>{touch();if(!session)return;if(c.checked)chosen.add(n.nodeId);else chosen.delete(n.nodeId);selection()}
  span.textContent=full?n.name:name
  if(full){const path=document.createElement('small');path.textContent=name.slice(0,-n.name.length).replace(/ \/ $/,'');span.append(path)}
- if(!full){const meta=document.createElement('small');meta.textContent='Індекс • '+sizeOf(n)+(n.onlineReady?' • Онлайн-карта':n.hasFast?' • .fast':'');span.append(meta)}
+ if(full){const badge=document.createElement('small');badge.dataset.turbo=n.nodeId;badge.textContent=n.turboReady?'Turbo ✓':'';span.append(badge)}
+ if(!full){const meta=document.createElement('small');meta.textContent='Індекс • '+sizeOf(n)+(n.turboReady?' • Turbo ✓':n.onlineReady?' • Онлайн-карта':n.hasFast?' • .fast':'');span.append(meta)}
  l.append(c,span);return l
 }
 function sizeOf(n){return n.size>=1048576?(n.size/1048576).toFixed(1)+' МБ':Math.ceil((n.size||0)/1024)+' КБ'}
@@ -1486,7 +1683,7 @@ function browse(id=null){
   link(box,'📁 Вхідні спільні папки ('+shared.length+')','@shared')
   return
  }
- const rows=[...(dir?dir.children:shared)].filter(n=>n.directory||!/^mi-(?:(?:pib|phone|ipn|global)-)?[a-f0-9]{64}\.qidx$/.test(n.name)).sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','uk',{numeric:true}))
+ const rows=[...(dir?dir.children:shared)].filter(n=>n.directory||!/^mi6-.*\.(turbo|tmap|tready)$/.test(n.name)&&!/^mi-(?:(?:pib|phone|ipn|global)-)?[a-f0-9]{64}\.qidx$/.test(n.name)).sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','uk',{numeric:true}))
  if(!rows.length)box.textContent='Папка порожня'
  let at=0
  function page(){
@@ -1504,16 +1701,16 @@ function renderScan(){
  token++;cache=[];iter=null;sources=[]
  const ids=new Set()
  for(const {node,path} of folders){
-  const sidecars=new Map(node.children.filter(n=>!n.directory&&/\.(fast|post|dict|meta|qidx)$/.test(n.name||'')).map(n=>[n.name,n]))
+  const sidecars=new Map(node.children.filter(n=>!n.directory&&/\.(fast|post|dict|meta|qidx|turbo|tmap|tready)$/.test(n.name||'')).map(n=>[n.name,n]))
   for(const n of node.children)if(isIndex(n)&&!ids.has(n.nodeId)){
   ids.add(n.nodeId)
   const f=remote(n,path+' / '+n.name,token)
-  f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.onlineFiles=sidecars;n.onlineReady=sidecars.has(onlinePrefix(f)+'.meta');f.dates=/\.xlsx\.midx$/i.test(n.name.trim());sources.push(f)
+  f.fast=sidecars.get(getFastName(n));n.hasFast=!!f.fast;f.node=n;f.uid=n.nodeId;f.onlineFiles=sidecars;n.onlineReady=sidecars.has(onlinePrefix(f)+'.meta');f.dates=/\.xlsx\.midx$/i.test(n.name.trim());n.turboReady=sidecars.has(turboPrefix(f)+'.tready');sources.push(f)
  }}
  sources.sort((a,b)=>a.name.localeCompare(b.name,"uk",{numeric:true}))
  restoreChosen(ids)
  $('catalog').hidden=false;$('explorer').hidden=false;$('toggle').hidden=!sources.length
- $('health').textContent='Провідник 5.0 • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
+ $('health').textContent='Провідник 6.0 Turbo • '+new Date(lastScan).toLocaleTimeString('uk-UA')+(catalogue.changes===null?' • Актуальність не підтверджено':' • Змін: '+catalogue.changes)
  browse(cursor);selection(false)
  notice.textContent=sources.length?'':'В отриманому списку немає .midx. Перевірте вхідні папки.'
 }
@@ -1527,11 +1724,21 @@ async function prepareMaps(){
  if(!session||creatingFast)return
  if(scanning||$('go').disabled){scheduleMaps();return}
  const gen=token,status=$('autoStatus')
- const next=()=>sources.find(f=>f.on&&!f.mapFailed&&(!f.node.onlineReady||!f.fast))
+ const next=()=>sources.find(f=>f.on&&!f.mapFailed&&(!f.node.onlineReady||!f.fast))||sources.find(f=>f.on&&!f.mapFailed&&!f.node.turboReady&&!f.turboFailed)
  creatingFast=true
  try{
   for(let f;gen===token&&session&&(f=next());){
    const alive=()=>gen===token&&!!session&&f.on
+   if(f.node.onlineReady&&f.fast){
+    try{
+     await buildTurbo(f,(i,n)=>{if(alive())status.textContent='Turbo • '+f.node.name+' • '+Math.min(99,Math.floor(i*100/n))+'% • Підготовка в MEGA'},alive)
+     if(alive()){
+      f.node.turboReady=true
+      for(const badge of $('list').querySelectorAll('[data-turbo]'))if(badge.dataset.turbo===f.uid)badge.textContent='Turbo ✓'
+     }
+    }catch(e){if(alive()){f.turboFailed=true;f.turboError=e.message}}
+    continue
+   }
    try{
     await buildOnline(f,(i,n)=>{if(alive())status.textContent='Підготовка карти MEGA • '+Math.floor(100*i/n)+'%'},alive)
     if(alive()){f.node.onlineReady=true;browse(cursor)}
@@ -1540,14 +1747,15 @@ async function prepareMaps(){
  }finally{
   if(gen===token){
    creatingFast=false
-   status.textContent=sources.some(f=>f.on&&f.mapFailed)?'Не всі карти створено. Пошук доступний. Для повторної спроби оновіть список MEGA.':''
+   const error=sources.find(f=>f.on&&f.turboFailed)
+   status.textContent=error?'Turbo • '+error.node.name+' • '+error.turboError+' • Доступний звичайний пошук. Оновіть список для повторної спроби.':sources.some(f=>f.on&&f.mapFailed)?'Не всі карти створено. Пошук доступний. Для повторної спроби оновіть список MEGA.':''
   }
  }
 }
 
 function getFastName(n){return n.name+'.fast'}
 async function rescan(){
- if(creatingFast)return
+ if(creatingFast){notice.textContent='Триває підготовка карт. Щоб перервати, зніміть позначки з індексів.';return}
  if(!session||scanning)return
  touch();if(!session)return
  const client=session
