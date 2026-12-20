@@ -1,4 +1,4 @@
-<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-ObkM6i+WxWnH2ubG3q4yAPUrFbUvjUnGfDD3/yXWHrY='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-U3gLbz37F++22loPQqBFh2lVm5HhQ8IsH6+deb3/BNc=' 'sha256-wv06XiTbCWyRObt9Jmdl3kM7C4ZtA7o1bC702a4aU7c=' 'sha256-+R21aQQA/IUVNsOpMi+CJhn46faBq+QgE+Vy2I08Hzg=' 'sha256-uykI1y/9ij2Ja0VVY3M9Oi5wjhOEpRQOBbPG3QsvZ20=' 'sha256-yEMpgBT6jluLVEnryhvVEAkdo3ofBMN1VeZE9aRAbjU=' 'sha256-unUw4MKabIxRrHxVZNoqU75Ln3tkmhja8SOWYL6c2iI='; form-action 'none'; base-uri 'none'; connect-src https://*.mega.co.nz https://*.mega.nz https://*.userstorage.mega.co.nz https://*.mega.io"><meta name=viewport content="width=device-width,initial-scale=1"><title>Око Бога • Пошук</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:700px;padding:24px 17px;background:#f1f6fd;color:#172d44;font:16px/1.5 system-ui;overflow-wrap:anywhere}header,form,nav,label{display:flex;align-items:center;gap:10px}header{font-size:21px;font-weight:750}header span{background:#00376f;color:white;padding:6px 11px;border-radius:12px}small,#info{font-size:14px;color:#516782}header small{margin-left:auto;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:32px 0 15px}section,article{background:white;border:1px solid #dfe6ee;border-radius:18px;padding:17px;margin:12px 0}button,input{font:inherit;min-width:0;border-radius:12px;padding:12px;border:1px solid #cedae6}button{font-weight:600;cursor:pointer;background:#e4efff;color:#004893;border:none}button:disabled{opacity:.6}form input{flex:1;width:100%}form button{background:#0057b8;color:white;padding-inline:18px}nav{justify-content:space-between;flex-wrap:wrap}label{padding:10px 0;border-bottom:1px solid #edf1f4}input[type=checkbox]{accent-color:#0057b8;width:19px;height:19px;flex:none}p{white-space:pre-wrap;margin:10px 0}article button,nav button{font-size:14px;padding:9px 12px}#info{margin:18px 0}mark{background:#ffeaa0}#pagerEnd{width:100%}
 #cloud:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0}#folder{width:100%;font:inherit;padding:12px;margin:14px 0;border:1px solid #cedae6;border-radius:10px;background:white;color:#172d44}#connect{background:#0057b8;color:white}#notice{display:block;margin-top:10px}@media(min-width:960px){
@@ -1683,15 +1683,14 @@ function browse(id=null){
   link(box,'📁 Вхідні спільні папки ('+shared.length+')','@shared')
   return
  }
- const rows=[...(dir?dir.children:shared)].filter(n=>n.directory||!/^mi6-.*\.(turbo|tmap|tready)$/.test(n.name)&&!/^mi-(?:(?:pib|phone|ipn|global)-)?[a-f0-9]{64}\.qidx$/.test(n.name)).sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','uk',{numeric:true}))
- if(!rows.length)box.textContent='Папка порожня'
+ const rows=[...(dir?dir.children:shared)].filter(n=>n.directory||isIndex(n)).sort((a,b)=>Number(b.directory)-Number(a.directory)||(a.name||'').localeCompare(b.name||'','uk',{numeric:true}))
+ if(!rows.length)box.textContent='Немає підпапок або файлів .midx'
  let at=0
  function page(){
   for(let end=Math.min(rows.length,at+100);at<end;at++){
    const n=rows[at],name=n.name||'Назва недоступна'
    if(n.directory)link(box,'📁 '+name+'  ›',n.nodeId)
-   else if(isIndex(n))box.append(checkRow(n,name))
-   else{const d=document.createElement('div');d.className='doc';d.textContent='📄 '+name+' • '+sizeOf(n);box.append(d)}
+   else box.append(checkRow(n,name))
   }
   $('nextFiles').hidden=at===rows.length
  }
