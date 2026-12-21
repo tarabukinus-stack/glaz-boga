@@ -3277,6 +3277,10 @@ $('toggle').onclick=()=>{
 }
 const HUB_REMEMBER='oko.hub.remember.v1'
 const HUB_REMEMBER_MS=43200000 // only legacy opt-ins
+const MEGA_SESSION_DB='oko.mega.session.v1'
+const MEGA_SESSION_STORE='secure'
+const MEGA_SESSION_KEY='key'
+const MEGA_SESSION_DATA='session'
 function clearHubRemember(){
  try{localStorage.removeItem(HUB_REMEMBER)}catch{}
 }
@@ -3286,7 +3290,52 @@ function readHubRemember(){
 async function accountHash(email){
  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(email.trim().toLowerCase())))].map(x=>x.toString(16).padStart(2,'0')).join('')
 }
-$('off').onclick=()=>{clearHubRemember();forget()}
+function openMegaSessionDb(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(MEGA_SESSION_DB,1)
+  request.onupgradeneeded=()=>request.result.createObjectStore(MEGA_SESSION_STORE)
+  request.onsuccess=()=>resolve(request.result)
+  request.onerror=()=>reject(request.error)
+ })
+}
+function sessionValue(store,key){
+ return new Promise((resolve,reject)=>{const request=store.get(key);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})
+}
+function saveSessionValue(store,key,value){
+ return new Promise((resolve,reject)=>{const request=store.put(value,key);request.onsuccess=()=>resolve();request.onerror=()=>reject(request.error)})
+}
+async function persistentMegaKey(db){
+ const read=db.transaction(MEGA_SESSION_STORE,'readonly')
+ let key=await sessionValue(read.objectStore(MEGA_SESSION_STORE),MEGA_SESSION_KEY)
+ if(key)return key
+ key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ const write=db.transaction(MEGA_SESSION_STORE,'readwrite')
+ await saveSessionValue(write.objectStore(MEGA_SESSION_STORE),MEGA_SESSION_KEY,key)
+ await new Promise((resolve,reject)=>{write.oncomplete=resolve;write.onerror=()=>reject(write.error);write.onabort=()=>reject(write.error)})
+ return key
+}
+async function savePersistentMegaSession(client){
+ const db=await openMegaSessionDb(),key=await persistentMegaKey(db),iv=crypto.getRandomValues(new Uint8Array(12))
+ const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(client.toJSON())))
+ const tx=db.transaction(MEGA_SESSION_STORE,'readwrite')
+ await saveSessionValue(tx.objectStore(MEGA_SESSION_STORE),MEGA_SESSION_DATA,{iv:[...iv],payload})
+ await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})
+}
+async function readPersistentMegaSession(){
+ const db=await openMegaSessionDb(),tx=db.transaction(MEGA_SESSION_STORE,'readonly'),store=tx.objectStore(MEGA_SESSION_STORE)
+ const [key,record]=await Promise.all([sessionValue(store,MEGA_SESSION_KEY),sessionValue(store,MEGA_SESSION_DATA)])
+ if(!key||!record?.iv||!record?.payload)return null
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(record.iv)},key,record.payload)
+ return JSON.parse(dec.decode(plain))
+}
+async function clearPersistentMegaSession(){
+ try{
+  const db=await openMegaSessionDb(),tx=db.transaction(MEGA_SESSION_STORE,'readwrite'),store=tx.objectStore(MEGA_SESSION_STORE)
+  store.delete(MEGA_SESSION_KEY);store.delete(MEGA_SESSION_DATA)
+  await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})
+ }catch{}
+}
+$('off').onclick=()=>{clearHubRemember();clearPersistentMegaSession();forget()}
 const canStore=window.PasswordCredential && navigator.credentials?.store && navigator.credentials?.get
 let hubAutoAttempted=false,hubPollBusy=false,hubLastTouch=0
 function leaveHubEye(){
@@ -3300,6 +3349,28 @@ async function checkHubEye(touchActivity=false){
  try{await hubCall((touchActivity?'touch:':'status:')+hubSession.access)}
  catch{leaveHubEye()}
  finally{hubPollBusy=false}
+}
+async function restorePersistentMegaSession(){
+ if(session||hubDenied||document.documentElement.classList.contains('shield'))return false
+ let saved,client
+ try{
+  saved=await readPersistentMegaSession()
+  if(!saved)return false
+  connect.disabled=true;notice.textContent='Відновлюю захищений сеанс MEGA…'
+  client=mega.Storage.fromJSON(saved)
+  await timed(client.ready)
+  await timed(new Promise((resolve,reject)=>client.reload(true,error=>error?reject(error):resolve())))
+  if(session||hubDenied){client.close().catch(()=>{});return false}
+  client.status='ready'
+  session=client;folders=[];$('folderPanel').open=false;cloud.reset();cloud.hidden=true;$('off').hidden=false;$('picker').hidden=false
+  $('mode').textContent='MEGA';touch();await rescan()
+  return true
+ }catch{
+  if(client?.sid)client.close().catch(()=>{})
+  await clearPersistentMegaSession()
+  if(!session){cloud.hidden=false;$('picker').hidden=true;$('off').hidden=true;$('mode').textContent='На пристрої';notice.textContent='Збережений сеанс MEGA завершився. Увійдіть ще раз.'}
+  return false
+ }finally{if(!session)connect.disabled=false}
 }
 async function lockHubEye(){
  if(!hubSession||hubDenied)return
@@ -3356,8 +3427,8 @@ async function tryHubAuto(){
 }
 
 hubReady.then(h=>{
- if(!h)return
- tryHubAuto()
+ if(!h){if(!hubDenied)restorePersistentMegaSession();return}
+ restorePersistentMegaSession().then(restored=>{if(!restored)tryHubAuto()})
  setInterval(()=>{if(!document.hidden)checkHubEye()},15000)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkHubEye()})
  for(const event of ['pointerdown','keydown','touchstart','scroll'])document.addEventListener(event,()=>{
@@ -3366,17 +3437,15 @@ hubReady.then(h=>{
  },{passive:true})
 })
 window.addEventListener('oko:unlocked',tryHubAuto)
-if(!canStore){
- $('remember').parentElement.hidden=true
- $('saveHint').textContent='Щоб зберегти логін і пароль, скористайтеся менеджером паролів браузера.'
-}
+if(!canStore)$('saveHint').textContent='На особистому пристрої зберігається зашифрований сеанс MEGA. Код 2FA та пароль не зберігаються.'
+else $('saveHint').textContent='На особистому пристрої зберігається зашифрований сеанс MEGA. Код 2FA та пароль не зберігаються.'
 cloud.onsubmit=e=>{e.preventDefault();connectMega()}
 async function connectMega(credential=null){
  if(connect.disabled||session||hubChecking||hubDenied||document.documentElement.classList.contains('shield'))return
  let id=++token,client
  connect.disabled=true;notice.textContent='Підключення до MEGA…'
  try{
- const remember=!credential&&(canStore||hubSession)&&$('remember').checked
+ const remember=!credential&&$('remember').checked
  $('saveResult').textContent=''
  let options={email:credential?credential.id:$('email').value.trim(),password:credential?credential.password:$('secret').value,autoload:false,keepalive:false,forceHttps:true}
  if($('code').value)options.secondFactorCode=$('code').value.trim()
@@ -3400,7 +3469,9 @@ async function connectMega(credential=null){
  }
  if(id!==token){client.close().catch(()=>{});return}
  }
- if(!credential&&!remember&&hubSession)clearHubRemember()
+ if(remember){
+  try{await savePersistentMegaSession(client);if(id===token)$('saveResult').textContent='Захищений сеанс збережено. Наступного разу MEGA підключиться автоматично.'}catch{if(id===token)$('saveResult').textContent='Не вдалося зберегти захищений сеанс для автовходу.'}
+ }else{clearPersistentMegaSession();if(hubSession)clearHubRemember()}
  $('folderPanel').open=false;session=client;delete client.options.secondFactorCode;delete client.options.password
  cloud.reset();cloud.hidden=true;$('off').hidden=false;$('picker').hidden=false
  $('mode').textContent='MEGA';touch();await rescan()
@@ -3417,3 +3488,4 @@ updateKind()
 window.addEventListener('pagehide',forget)
 document.addEventListener('visibilitychange',()=>{if(deadline&&Date.now()>=deadline)forget()})
 </script></html>
+
